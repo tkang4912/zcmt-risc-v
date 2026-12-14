@@ -71,10 +71,26 @@ B2 比 B1 快的原因：SRAM 执行略快于 flash XIP（与 HARM 在 LPC55 上
 - B1 vs B0（静态 jvt 化，不重排）：bs +23%，crc32/pj +4~5%，ss1 -7.5%、rij -3.3%（负值=cm.jalt 化后代码布局/I-cache 集合冲突改善，非调度噪声——三遍 ±1ms 复现）。
 - bs B1 +23% 是纯 jalt 派发税：16.7M 次调用 × ~14 周期。zcmt_bench 密集调用 -0.06% 的场景是同槽连发（BTB 命中满血）；真实程序散布调用点后税显形。
 
+### PinLock 应用（G://esp//pinlock_p4，2026-12-14 完测，3 遍 ±0.05ms 复现，对标 HARM PinLock）
+
+HARM/μRAI 式智能锁：串口收 4 位 PIN，SHA-256 校验（公版实现，非 mbedTLS），1000 PIN 交替（8 错/1 对/1 锁定）全程计时。CPU 端每 PIN 跑 1024 次 SHA-256 放大负载（独立精简 app 太瘦，放大后 13.2s 会话覆盖 226 个 50ms 重排周期）。Zcmt 簇=热校验路径（15 槽，3 重定位函数 1152B，sha256_transform/final/sha256）。
+
+| 相位 | wall_ms | vs B0 | 重排轮次 |
+|---|---|---|---|
+| B0 基线 | 13225.7 | 基准 | - |
+| B1 静态 jvt | 13218.6 | -0.05% | - |
+| B2@600ms | 13286.8 | **+0.46%** | 23 轮，avg 15µs max 36µs |
+| B2@100ms | 13193.4 | **-0.24%** | 130 轮，avg 14µs |
+| B2@50ms | 13195.1 | **-0.23%** | 226 轮，avg 14µs max 17µs |
+
+要点：真实应用场景下重随机化开销 **≈0**（600ms 档 +0.46%，50ms 档反而 -0.23%）；1000 PIN 校验全对（重定位下功能正确）。口径注意：HARM PinLock 是**全固件**随机化（12,584 函数/1,016 调用点），我们只重排热路径（15 槽）——覆盖面不同，论文如实写；全固件版可行（管线自动），留作扩展。
+遗留：烧录后**首次开机**偶发崩溃（MEPC 0x4000d13e = sha256_transform 原始体内，2/2 次首发崩，之后 RTS 复位 5/5 干净）——疑 esptool 复位与 uart_driver_install(UART0) 竞态，MCAUSE 未捕获，待查（待办 8）。
+
 ### 与 HARM 对比（原文 Table 3/4，NXP LPC55S69 M33@150MHz）
 | | HARM | 我们 |
 |---|---|---|
 | BEEBS 19 程序平均 | **+25%~28%**（周期 200/100/50ms） | 6 程序实测：bs 1.25~1.30×，其余 0.92~1.06× |
+| PinLock（真实应用） | ≈0%（其 Table 4 最平的一行） | **≈0%（-0.24%~+0.46%）**，覆盖面口径见上文 |
 | 最坏（nettle-aes/picojpeg，密集调用） | **2.03~2.09×** | picojpeg **1.00~1.06×**（BEEBS 版）；CoreMark 密集调用 -0.14% |
 | CoreMark vs 纯 SRAM | -12.4%（374.7 vs 428.0） | +0.33%（B1 vs B0） |
 | 重排动作附加开销 | ≥200ms 时 ≤5.8%；50ms 时 Iperf -19% | 20µs/轮，0.0006% |
@@ -133,6 +149,7 @@ B2 比 B1 快的原因：SRAM 执行略快于 flash XIP（与 HARM 在 LPC55 上
 6. Guru Meditation 转储定位（MCAUSE=0xdeadc0de，每遍同位置出现，不影响结果）。
 7. mini bench 五项测试的 cache 同步描述补注记（最小同步认知修正，见坑 11）。
 8. ~~双核版~~ **已完成**（2026-12-14：方案 A IPI 停等 + GRACE-WIPE，见第二节双核小节）；能耗评估（HARM 用电流采样，BEEBS/CoreMark/PinLock）仍待做。
+8. **PinLock 首发崩溃待查**：烧录后首次开机 B1 内 sha256_transform（原始体）MEPC=0x4000d13e 异常，之后全干净；疑 esptool 复位 vs uart_driver_install(UART0) 竞态。复现：重新 build flash 后立刻跑 scripts/pinlock_test.py。
 9. 256 项表外函数处理 / 32 槽 cm.jt 返回桩聚类复用（返回跳板复用 jvt 表方案：call 点重写 ra←返回桩地址，ret→cm.jt 槽→真实返回点，零新增硬件；32 槽够不够=原型第一验证项）。
 
 ## 七、环境与命令
@@ -178,6 +195,7 @@ UNICORE=y、CONFIG_ESP_INT_WDT=n、TASK_WDT=n（coremark_p4 另有 TASK 栈 8192
 - `zcmt_bench\` — 密集调用微基准（bench_hw.S + bench_main.c；build\hello_world.bin 就是它的产物）
 - `coremark_p4\` — CoreMark 移植 + 补丁管线（main/zpatch.py：compile_commands 取参数→gcc -S→`call <sym>` 替换为 `.2byte 0xa082|((slot-32)<<2)`+3×c.nop→回写 obj→objdump -t 收尺寸→生成 jvt_gen.c + rr_cluster 表；main/jvt_gen.c 表+双缓冲；main/rr_reloc.c ping-pong 重排；RELOC_EXCLUDE 含函数指针函数/libc/libgcc/rr_tick 自身）
 - `bench_src\coremark` + `beebs\` — 已克隆的源码（待办①用）
+- `pinlock_p4` — PinLock 应用工程（待办①延伸）
 - `zcmt_bench_dc\` — 双核重随机化 bench（bench_hw.S 含 bench_jalt_ie；bench_main.c 双核 demo；sdkconfig：UNICORE=n、IPC_CALLERS_PRIORITY=n、IPC 栈 4096、WDT 全关）
 
 ### 本文件夹
@@ -186,6 +204,8 @@ UNICORE=y、CONFIG_ESP_INT_WDT=n、TASK_WDT=n（coremark_p4 另有 TASK 栈 8192
 - `logs\bench_predon.txt` — 预测器分项使能实验串口存档
 - `logs\bench_dense_600ms.txt` — 密集调用 600ms 重排复测串口存档（6 遍）
 - `logs\dc_50ms_run1.txt` / `dc_50ms_run2.txt` — 双核 50ms 压力档存档（两次复测）
+- `logs\pinlock_b0.txt` / `pinlock_run1/4/5.txt` — PinLock B0/B1/B2 正式数据（3 遍 ±0.05ms）
+- `scripts\pinlock_test.py` — PinLock 主机脚本（逐相位喂 1000 PIN）
 - `logs\beebs_b0_final4.txt` — B0 最终基线（medlow+noinline 源码）
 - `logs\beebs_b12_run3/4/5.txt` — B1/B2 三相位正式数据（3 遍，±1ms 复现）
 - `logs\beebs_rr_diag2.txt` — 坑 19 定位存档（msync 64B 对齐报错→UART 日志耗时）
