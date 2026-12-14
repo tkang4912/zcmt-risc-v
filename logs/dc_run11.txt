@@ -1,0 +1,755 @@
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1560
+load:0x4ffac2c0,len:0xfec
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (25) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (26) boot: compile time Dec 14 2026 17:40:01
+I (27) boot: chip revision: v3.2
+I (27) boot.esp32p4: SPI Speed      : 80MHz
+I (30) boot.esp32p4: SPI Mode       : DIO
+I (33) boot.esp32p4: SPI Flash Size : 2MB
+I (37) boot: Partition Table:
+I (40) boot: ## Label            Usage          Type ST Offset   Length
+I (46) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (53) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (59) boot:  2 factory          factory app      00 00 00010000 00100000
+I (67) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=07b34h ( 31540) map
+I (79) esp_image: segment 1: paddr=00017b5c vaddr=30100000 size=001d4h (   468) load
+I (82) esp_image: segment 2: paddr=00017d38 vaddr=301001e0 size=00048h (    72) load
+I (89) esp_image: segment 3: paddr=00017d88 vaddr=4ff20000 size=08290h ( 33424) load
+I (102) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=12640h ( 75328) map
+I (116) esp_image: segment 5: paddr=00032668 vaddr=4ff28290 size=071dch ( 29148) load
+I (122) esp_image: segment 6: paddr=0003984c vaddr=4ff2f480 size=01c78h (  7288) load
+I (128) boot: Loaded app from partition at offset 0x10000
+I (137) cpu_start: Multicore app
+I (147) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (148) cpu_start: Pro cpu start user code
+I (148) cpu_start: cpu freq: 400000000 Hz
+I (150) app_init: Application information:
+I (153) app_init: Project name:     zcmt_bench_dc
+I (158) app_init: App version:      1
+I (161) app_init: Compile time:     Dec 14 2026 17:39:15
+I (166) app_init: ELF file SHA256:  e6d59443a...
+I (171) app_init: ESP-IDF:          a45de8cc
+I (175) efuse_init: Min chip rev:     v3.1
+I (178) efuse_init: Max chip rev:     v3.99 
+I (182) efuse_init: Chip rev:         v3.2
+I (186) heap_init: Initializing. RAM available for dynamic allocation:
+I (193) heap_init: At 4FF327E0 len 000887E0 (545 KiB): RETENT_RAM
+I (198) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (204) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (209) heap_init: At 30100228 len 00001DD8 (7 KiB): SPM
+I (215) spi_flash: detected chip: gd
+I (217) spi_flash: flash io: dio
+W (220) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (232) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (239) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (246) main_task: Started on CPU0
+I (246) main_task: Calling app_main()
+
+==== G11 dual-core bench (ESP32-P4, IPC-park RR) ====
+[probe] esp_ipc_call(1, empty) ...
+[probe] rc=0 (0=OK)
+MWDT0/1 disarmed
+setup rc=0 (jvt ok)
+w1 empty
+w2 jalt
+w3 done
+
+-- dual-core RR demo: core0+core1 both cm.jalt, 600ms moves --
+[dc] core1 task created
+[dc] starting baseline 6s
+[dc][base] t=1s c0=21854000 c1=22192000
+[dc][base] t=2s c0=43700000 c1=44382000
+[dc][base] t=3s c0=65550000 c1=66572000
+[dc][base] t=4s c0=87400000 c1=88762000
+[dc][base] t=5s c0=109252000 c1=110952000
+[dc][base] t=6s c0=131110000 c1=133144000
+[dc] baseline done
+[dc] round 0: parking...
+[dc]   parked
+[dc]   copied
+[dc]   synced
+[dc] round 0 done: park=6921 copy=1988 round=83462 cyc
+[rr] t=1s c0=21842000 c1=22186000 rounds=1
+[dc] round 1: parking...
+[dc]   parked
+[dc]   copied
+[dc]   synced
+[dc] round 1 done: park=531Guru Meditation Error: Core  1 panic'ed (Illegal instruction). Exception was unhandled.
+
+Core  1 register dump:
+MEPC    : 0x4ff21c00  RA      : 0x4ff21986  SP      : 0x4ffbc290  GP      : 0x4ff2fc80  
+TP      : 0x4ffbc2e0  T0      : 0x4ff2f000  T1      : 0x0ec724cf  T2      : 0x00000682  
+S0/FP   : 0x09c8da30  S1      : 0x00000000  A0      : 0x000007d0  A1      : 0x00000000  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000  
+A6      : 0x00000000  A7      : 0x00000000  S2      : 0x00000000  S3      : 0x00000000  
+S4      : 0x00000000  S5      : 0x00000000  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x00000000  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x000007d0  
+MSTATUS : 0x00011881  MTVEC   : 0x4ff20003  MCAUSE  : 0x00000002  MTVAL   : 0x00000000  
+MHARTID : 0x00000001  
+
+Stack memory:
+4ffbc290: 0x400077f8 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x4ff26050
+4ffbc2b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc2d0: 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000000 0x4ffbb304 0x4ffbb304 0x00000000
+4ffbc2f0: 0x00000000 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000160 0x4ffbc210 0x00000000
+4ffbc310: 0x4ff31350 0x4ff31350 0x4ffbc308 0x4ff31348 0x00000014 0x00000000 0x00000000 0x4ffbc308
+4ffbc330: 0x00000000 0x00000005 0x4ffbb304 0x00003163 0x00000000 0x00000000 0x00000000 0x00000001
+4ffbc350: 0x4ffbc300 0x00000005 0x00000000 0x00000000 0x00000000 0x00000000 0x4ff324a8 0x4ff32510
+4ffbc370: 0x4ff32578 0x00000000 0x00000000 0x00000001 0x00000000 0x00000000 0x00000000 0x40007602
+4ffbc390: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3d0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3f0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc410: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc430: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc450: 0x00000000 0x00000000 0x00000000 0x663e06f6 0xc46cf616 0x4ffbc300 0x00000010 0x4ffbc52c
+4ffbc470: 0x00000000 0x00000000 0x4ffbc480 0x00000088 0x00000000 0x4ffbc50c 0x00000000 0x00000000
+4ffbc490: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4d0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4f0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x4ffbc478 0x0000001c 0x00000000
+4ffbc510: 0x00000001 0x00000002 0x00000000 0x00000002 0x8db8bac7 0x00040006 0x00000018 0x00000031
+4ffbc530: 0x00000000 0x00000001 0x00000000 0x00000000 0x00000000 0x00003665 0x4ffbafd4 0x4ffbafd4
+4ffbc550: 0x6492e4c2 0x1a2da46c 0xed4c3413 0xc1505b24 0x0934ae8a 0xc7145c21 0xf4446b66 0xf14785b6
+4ffbc570: 0x325fd76a 0x7c385341 0x9129a2f9 0x197124a2 0x1e6310f9 0x10667cc3 0xc1a74bcb 0x8bbe01a6
+4ffbc590: 0xe7a3c85b 0x7c7cab4f 0x31d2c099 0x17eaec24 0xc03a9310 0x35ed7b81 0x5f927b83 0x06b1a4ce
+4ffbc5b0: 0x772ea251 0x7f76547f 0x414bb97e 0x03cd609a 0x58de89e6 0xdc88e4ec 0x10747a51 0x74277791
+4ffbc5d0: 0xb0c7925a 0x764f707c 0x2cdcf453 0xe1d3e034 0x9ad72a41 0x10050ded 0xbf462edd 0x764ff517
+4ffbc5f0: 0x0f6c7ae6 0xc64dfeff 0xf04c8ce8 0x5244f10e 0x087ba139 0x9b7824e7 0x0a6c11f7 0xdb30c4eb
+4ffbc610: 0xf17a0e66 0x5196e916 0x98fffcc7 0xece3678f 0x270d2d4c 0xd9bbf172 0x838da870 0x249ac86c
+4ffbc630: 0x0a270203 0x95712a55 0xef44aa30 0x759212f6 0xdbb64dc5 0xe9e0b3b0 0x9a9ea17f 0xefc20dfd
+4ffbc650: 0x96d2f6d1 0x12fcd8cf 0x26dd9e6f 0x7a7753d6 0x26c94cbb 0xb1463798 0x1d2b6c3f 0x6669f779
+4ffbc670: 0xcb624465 0x49cc4841 0x7cc7213d 0x52745480 0xf32408ac 0x5727f43b 0x29cd020e 0x9724c0d6
+
+
+
+ELF file SHA256: e6d59443a
+
+Rebooting...
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x4fc0a06a
+Core1 Saved PC:0x4ff23092
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1560
+load:0x4ffac2c0,len:0xfec
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (33) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (33) boot: compile time Dec 14 2026 17:40:01
+I (34) boot: chip revision: v3.2
+I (35) boot.esp32p4: SPI Speed      : 80MHz
+I (37) boot.esp32p4: SPI Mode       : DIO
+I (41) boot.esp32p4: SPI Flash Size : 2MB
+I (45) boot: Partition Table:
+I (47) boot: ## Label            Usage          Type ST Offset   Length
+I (54) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (60) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (67) boot:  2 factory          factory app      00 00 00010000 00100000
+I (74) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=07b34h ( 31540) map
+I (86) esp_image: segment 1: paddr=00017b5c vaddr=30100000 size=001d4h (   468) load
+I (89) esp_image: segment 2: paddr=00017d38 vaddr=301001e0 size=00048h (    72) load
+I (96) esp_image: segment 3: paddr=00017d88 vaddr=4ff20000 size=08290h ( 33424) load
+I (109) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=12640h ( 75328) map
+I (121) esp_image: segment 5: paddr=00032668 vaddr=4ff28290 size=071dch ( 29148) load
+I (127) esp_image: segment 6: paddr=0003984c vaddr=4ff2f480 size=01c78h (  7288) load
+I (132) boot: Loaded app from partition at offset 0x10000
+I (144) cpu_start: Multicore app
+I (154) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (154) cpu_start: Pro cpu start user code
+I (154) cpu_start: cpu freq: 400000000 Hz
+I (156) app_init: Application information:
+I (160) app_init: Project name:     zcmt_bench_dc
+I (164) app_init: App version:      1
+I (168) app_init: Compile time:     Dec 14 2026 17:39:15
+I (173) app_init: ELF file SHA256:  e6d59443a...
+I (177) app_init: ESP-IDF:          a45de8cc
+I (181) efuse_init: Min chip rev:     v3.1
+I (185) efuse_init: Max chip rev:     v3.99 
+I (189) efuse_init: Chip rev:         v3.2
+I (193) heap_init: Initializing. RAM available for dynamic allocation:
+I (199) heap_init: At 4FF327E0 len 000887E0 (545 KiB): RETENT_RAM
+I (205) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (210) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (215) heap_init: At 30100228 len 00001DD8 (7 KiB): SPM
+I (221) spi_flash: detected chip: gd
+I (224) spi_flash: flash io: dio
+W (226) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (245) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (252) main_task: Started on CPU0
+I (252) main_task: Calling app_main()
+
+==== G11 dual-core bench (ESP32-P4, IPC-park RR) ====
+[probe] esp_ipc_call(1, empty) ...
+[probe] rc=0 (0=OK)
+MWDT0/1 disarmed
+setup rc=0 (jvt ok)
+w1 empty
+w2 jalt
+w3 done
+
+-- dual-core RR demo: core0+core1 both cm.jalt, 600ms moves --
+[dc] core1 task created
+[dc] starting baseline 6s
+[dc][base] t=1s c0=21854000 c1=22192000
+[dc][base] t=2s c0=43698000 c1=44382000
+[dc][base] t=3s c0=65548000 c1=66572000
+[dc][base] t=4s c0=87400000 c1=88764000
+[dc][base] t=5s c0=109252000 c1=110954000
+[dc][base] t=6s c0=131104000 c1=133146000
+[dc] baseline done
+[dc] round 0: parking...
+[dc]   parked
+[dc]   copied
+[dc]   synced
+[dc] round 0 doneGuru Meditation Error: Core  1 panic'ed (Illegal instruction). Exception was unhandled.
+
+Core  1 register dump:
+MEPC    : 0x4ff21b00  RA      : 0x4ff21986  SP      : 0x4ffbc290  GP      : 0x4ff2fc80  
+TP      : 0x4ffbc2e0  T0      : 0x4ff2f000  T1      : 0x0d8e61ad  T2      : 0x00000491  
+S0/FP   : 0x08fdc200  S1      : 0x00000000  A0      : 0x000007d0  A1      : 0x00000000  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000  
+A6      : 0x00000000  A7      : 0x00000000  S2      : 0x00000000  S3      : 0x00000000  
+S4      : 0x00000000  S5      : 0x00000000  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x00000000  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x000007d0  
+MSTATUS : 0x00011881  MTVEC   : 0x4ff20003  MCAUSE  : 0x00000002  MTVAL   : 0x00000000  
+MHARTID : 0x00000001  
+
+Stack memory:
+4ffbc290: 0x400077f8 0x00000000 0x00000000 0x000007d0 0x00000000 0x00000000 0x00000000 0x4ff26050
+4ffbc2b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc2d0: 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000000 0x4ffbb304 0x4ffbb304 0x00000000
+4ffbc2f0: 0x00000000 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000160 0x4ffbc210 0x00000000
+4ffbc310: 0x4ff31350 0x4ff31350 0x4ffbc308 0x4ff31348 0x00000014 0x00000000 0x00000000 0x4ffbc308
+4ffbc330: 0x00000000 0x00000005 0x4ffbb304 0x00003163 0x00000000 0x00000000 0x00000000 0x00000001
+4ffbc350: 0x4ffbc300 0x00000005 0x00000000 0x00000000 0x00000000 0x00000000 0x4ff324a8 0x4ff32510
+4ffbc370: 0x4ff32578 0x00000000 0x00000000 0x00000001 0x00000000 0x00000000 0x00000000 0x40007602
+4ffbc390: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3d0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3f0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc410: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc430: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc450: 0x00000000 0x00000000 0x00000000 0x663e06f6 0xc46cf616 0x4ffbc300 0x00000010 0x4ffbc52c
+4ffbc470: 0x00000000 0x00000000 0x4ffbc480 0x00000088 0x00000000 0x4ffbc50c 0x00000000 0x00000000
+4ffbc490: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4d0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4f0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x4ffbc478 0x0000001c 0x00000000
+4ffbc510: 0x00000001 0x00000002 0x00000000 0x00000002 0x7082491b 0x00060005 0x00000018 0x00000036
+4ffbc530: 0x00000000 0x00000001 0x00000000 0x00000000 0x00000000 0x00003665 0x4ffbafd4 0x4ffbafd4
+4ffbc550: 0x6492e4c2 0x1a2da46c 0xed4c3413 0xc1505b24 0x0934ae8a 0xc7145c21 0xf4446b66 0xf14785b6
+4ffbc570: 0x325fd76a 0x7c385341 0x9129a2f9 0x197124a2 0x1e6310f9 0x10667cc3 0xc1a74bcb 0x8bbe01a6
+4ffbc590: 0xe7a3c85b 0x7c7cab4f 0x31d2c099 0x17eaec24 0xc03a9310 0x35ed7b81 0x5f927b83 0x06b1a4ce
+4ffbc5b0: 0x772ea251 0x7f76547f 0x414bb97e 0x03cd609a 0x58de89e6 0xdc88e4ec 0x10747a51 0x74277791
+4ffbc5d0: 0xb0c7925a 0x764f707c 0x2cdcf453 0xe1d3e034 0x9ad72a41 0x10050ded 0xbf462edd 0x764ff517
+4ffbc5f0: 0x0f6c7ae6 0xc64dfeff 0xf04c8ce8 0x5244f10e 0x087ba139 0x9b7824e7 0x0a6c11f7 0xdb30c4eb
+4ffbc610: 0xf17a0e66 0x5196e916 0x98fffcc7 0xece3678f 0x270d2d4c 0xd9bbf172 0x838da870 0x249ac86c
+4ffbc630: 0x0a270203 0x95712a55 0xef44aa30 0x759212f6 0xdbb64dc5 0xe9e0b3b0 0x9a9ea17f 0xefc20dfd
+4ffbc650: 0x96d2f6d1 0x12fcd8cf 0x26dd9e6f 0x7a7753d6 0x26c94cbb 0xb1463798 0x1d2b6c3f 0x6669f779
+4ffbc670: 0xcb624465 0x49cc4841 0x7cc7213d 0x52745480 0xf32408ac 0x5727f43b 0x29cd020e 0x9724c0d6
+
+
+
+ELF file SHA256: e6d59443a
+
+Rebooting...
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x4fc0a06a
+Core1 Saved PC:0x4ff23092
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1560
+load:0x4ffac2c0,len:0xfec
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (33) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (33) boot: compile time Dec 14 2026 17:40:01
+I (34) boot: chip revision: v3.2
+I (35) boot.esp32p4: SPI Speed      : 80MHz
+I (37) boot.esp32p4: SPI Mode       : DIO
+I (41) boot.esp32p4: SPI Flash Size : 2MB
+I (45) boot: Partition Table:
+I (47) boot: ## Label            Usage          Type ST Offset   Length
+I (54) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (60) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (67) boot:  2 factory          factory app      00 00 00010000 00100000
+I (74) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=07b34h ( 31540) map
+I (86) esp_image: segment 1: paddr=00017b5c vaddr=30100000 size=001d4h (   468) load
+I (89) esp_image: segment 2: paddr=00017d38 vaddr=301001e0 size=00048h (    72) load
+I (96) esp_image: segment 3: paddr=00017d88 vaddr=4ff20000 size=08290h ( 33424) load
+I (109) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=12640h ( 75328) map
+I (121) esp_image: segment 5: paddr=00032668 vaddr=4ff28290 size=071dch ( 29148) load
+I (127) esp_image: segment 6: paddr=0003984c vaddr=4ff2f480 size=01c78h (  7288) load
+I (132) boot: Loaded app from partition at offset 0x10000
+I (144) cpu_start: Multicore app
+I (154) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (154) cpu_start: Pro cpu start user code
+I (154) cpu_start: cpu freq: 400000000 Hz
+I (156) app_init: Application information:
+I (160) app_init: Project name:     zcmt_bench_dc
+I (164) app_init: App version:      1
+I (168) app_init: Compile time:     Dec 14 2026 17:39:15
+I (173) app_init: ELF file SHA256:  e6d59443a...
+I (177) app_init: ESP-IDF:          a45de8cc
+I (181) efuse_init: Min chip rev:     v3.1
+I (185) efuse_init: Max chip rev:     v3.99 
+I (189) efuse_init: Chip rev:         v3.2
+I (193) heap_init: Initializing. RAM available for dynamic allocation:
+I (199) heap_init: At 4FF327E0 len 000887E0 (545 KiB): RETENT_RAM
+I (205) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (210) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (215) heap_init: At 30100228 len 00001DD8 (7 KiB): SPM
+I (221) spi_flash: detected chip: gd
+I (224) spi_flash: flash io: dio
+W (226) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (245) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (252) main_task: Started on CPU0
+I (252) main_task: Calling app_main()
+
+==== G11 dual-core bench (ESP32-P4, IPC-park RR) ====
+[probe] esp_ipc_call(1, empty) ...
+[probe] rc=0 (0=OK)
+MWDT0/1 disarmed
+setup rc=0 (jvt ok)
+w1 empty
+w2 jalt
+w3 done
+
+-- dual-core RR demo: core0+core1 both cm.jalt, 600ms moves --
+[dc] core1 task created
+[dc] starting baseline 6s
+[dc][base] t=1s c0=21852000 c1=22192000
+[dc][base] t=2s c0=43700000 c1=44382000
+[dc][base] t=3s c0=65550000 c1=66572000
+[dc][base] t=4s c0=87402000 c1=88764000
+[dc][base] t=5s c0=109256000 c1=110954000
+[dc][base] t=6s c0=131106000 c1=133144000
+[dc] baseline done
+[dc] round 0: parking...
+[dc]   parked
+[dc]   copied
+[dc]   synced
+[dc] round 0 doneGuru Meditation Error: Core  1 panic'ed (Illegal instruction). Exception was unhandled.
+
+Core  1 register dump:
+MEPC    : 0x4ff21b08  RA      : 0x4ff21986  SP      : 0x4ffbc290  GP      : 0x4ff2fc80  
+TP      : 0x4ffbc2e0  T0      : 0x4ff2f000  T1      : 0x0d9496c8  T2      : 0x00000484  
+S0/FP   : 0x08fdc200  S1      : 0x00000000  A0      : 0x000007d0  A1      : 0x00000000  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000  
+A6      : 0x00000000  A7      : 0x00000000  S2      : 0x00000000  S3      : 0x00000000  
+S4      : 0x00000000  S5      : 0x00000000  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x00000000  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x000007d0  
+MSTATUS : 0x00011881  MTVEC   : 0x4ff20003  MCAUSE  : 0x00000002  MTVAL   : 0x00000000  
+MHARTID : 0x00000001  
+
+Stack memory:
+4ffbc290: 0x400077f8 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x4ff26050
+4ffbc2b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc2d0: 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000000 0x4ffbb304 0x4ffbb304 0x00000000
+4ffbc2f0: 0x00000000 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000160 0x4ffbc210 0x00000000
+4ffbc310: 0x4ff31350 0x4ff31350 0x4ffbc308 0x4ff31348 0x00000014 0x00000000 0x00000000 0x4ffbc308
+4ffbc330: 0x00000000 0x00000005 0x4ffbb304 0x00003163 0x00000000 0x00000000 0x00000000 0x00000001
+4ffbc350: 0x4ffbc300 0x00000005 0x00000000 0x00000000 0x00000000 0x00000000 0x4ff324a8 0x4ff32510
+4ffbc370: 0x4ff32578 0x00000000 0x00000000 0x00000001 0x00000000 0x00000000 0x00000000 0x40007602
+4ffbc390: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3d0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3f0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc410: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc430: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc450: 0x00000000 0x00000000 0x00000000 0x663e06f6 0xc46cf616 0x4ffbc300 0x00000010 0x4ffbc52c
+4ffbc470: 0x00000000 0x00000000 0x4ffbc480 0x00000088 0x00000000 0x4ffbc50c 0x00000000 0x00000000
+4ffbc490: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4d0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4f0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x4ffbc478 0x0000001c 0x00000000
+4ffbc510: 0x00000001 0x00000002 0x00000000 0x00000002 0xbf76a2f5 0x0018000a 0x00000018 0x00000036
+4ffbc530: 0x00000000 0x00000001 0x00000000 0x00000000 0x00000000 0x00003665 0x4ffbafd4 0x4ffbafd4
+4ffbc550: 0x6492e4c2 0x1a2da46c 0xed4c3413 0xc1505b24 0x0934ae8a 0xc7145c21 0xf4446b66 0xf14785b6
+4ffbc570: 0x325fd76a 0x7c385341 0x9129a2f9 0x197124a2 0x1e6310f9 0x10667cc3 0xc1a74bcb 0x8bbe01a6
+4ffbc590: 0xe7a3c85b 0x7c7cab4f 0x31d2c099 0x17eaec24 0xc03a9310 0x35ed7b81 0x5f927b83 0x06b1a4ce
+4ffbc5b0: 0x772ea251 0x7f76547f 0x414bb97e 0x03cd609a 0x58de89e6 0xdc88e4ec 0x10747a51 0x74277791
+4ffbc5d0: 0xb0c7925a 0x764f707c 0x2cdcf453 0xe1d3e034 0x9ad72a41 0x10050ded 0xbf462edd 0x764ff517
+4ffbc5f0: 0x0f6c7ae6 0xc64dfeff 0xf04c8ce8 0x5244f10e 0x087ba139 0x9b7824e7 0x0a6c11f7 0xdb30c4eb
+4ffbc610: 0xf17a0e66 0x5196e916 0x98fffcc7 0xece3678f 0x270d2d4c 0xd9bbf172 0x838da870 0x249ac86c
+4ffbc630: 0x0a270203 0x95712a55 0xef44aa30 0x759212f6 0xdbb64dc5 0xe9e0b3b0 0x9a9ea17f 0xefc20dfd
+4ffbc650: 0x96d2f6d1 0x12fcd8cf 0x26dd9e6f 0x7a7753d6 0x26c94cbb 0xb1463798 0x1d2b6c3f 0x6669f779
+4ffbc670: 0xcb624465 0x49cc4841 0x7cc7213d 0x52745480 0xf32408ac 0x5727f43b 0x29cd020e 0x9724c0d6
+
+
+
+ELF file SHA256: e6d59443a
+
+Rebooting...
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x4fc05b04
+Core1 Saved PC:0x4ff23092
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1560
+load:0x4ffac2c0,len:0xfec
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (33) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (33) boot: compile time Dec 14 2026 17:40:01
+I (34) boot: chip revision: v3.2
+I (35) boot.esp32p4: SPI Speed      : 80MHz
+I (37) boot.esp32p4: SPI Mode       : DIO
+I (41) boot.esp32p4: SPI Flash Size : 2MB
+I (45) boot: Partition Table:
+I (47) boot: ## Label            Usage          Type ST Offset   Length
+I (54) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (60) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (67) boot:  2 factory          factory app      00 00 00010000 00100000
+I (74) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=07b34h ( 31540) map
+I (86) esp_image: segment 1: paddr=00017b5c vaddr=30100000 size=001d4h (   468) load
+I (89) esp_image: segment 2: paddr=00017d38 vaddr=301001e0 size=00048h (    72) load
+I (96) esp_image: segment 3: paddr=00017d88 vaddr=4ff20000 size=08290h ( 33424) load
+I (109) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=12640h ( 75328) map
+I (121) esp_image: segment 5: paddr=00032668 vaddr=4ff28290 size=071dch ( 29148) load
+I (127) esp_image: segment 6: paddr=0003984c vaddr=4ff2f480 size=01c78h (  7288) load
+I (132) boot: Loaded app from partition at offset 0x10000
+I (144) cpu_start: Multicore app
+I (154) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (154) cpu_start: Pro cpu start user code
+I (154) cpu_start: cpu freq: 400000000 Hz
+I (156) app_init: Application information:
+I (160) app_init: Project name:     zcmt_bench_dc
+I (164) app_init: App version:      1
+I (168) app_init: Compile time:     Dec 14 2026 17:39:15
+I (173) app_init: ELF file SHA256:  e6d59443a...
+I (177) app_init: ESP-IDF:          a45de8cc
+I (181) efuse_init: Min chip rev:     v3.1
+I (185) efuse_init: Max chip rev:     v3.99 
+I (189) efuse_init: Chip rev:         v3.2
+I (193) heap_init: Initializing. RAM available for dynamic allocation:
+I (199) heap_init: At 4FF327E0 len 000887E0 (545 KiB): RETENT_RAM
+I (205) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (210) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (215) heap_init: At 30100228 len 00001DD8 (7 KiB): SPM
+I (221) spi_flash: detected chip: gd
+I (224) spi_flash: flash io: dio
+W (226) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (245) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (252) main_task: Started on CPU0
+I (252) main_task: Calling app_main()
+
+==== G11 dual-core bench (ESP32-P4, IPC-park RR) ====
+[probe] esp_ipc_call(1, empty) ...
+[probe] rc=0 (0=OK)
+MWDT0/1 disarmed
+setup rc=0 (jvt ok)
+w1 empty
+w2 jalt
+w3 done
+
+-- dual-core RR demo: core0+core1 both cm.jalt, 600ms moves --
+[dc] core1 task created
+[dc] starting baseline 6s
+[dc][base] t=1s c0=21854000 c1=22192000
+[dc][base] t=2s c0=43698000 c1=44382000
+[dc][base] t=3s c0=65550000 c1=66574000
+[dc][base] t=4s c0=87402000 c1=88764000
+[dc][base] t=5s c0=109254000 c1=110954000
+[dc][base] t=6s c0=131104000 c1=133144000
+[dc] baseline done
+[dc] round 0: parking...
+[dc]   parked
+[dc]   copied
+[dc]   synced
+[dc] round 0 done: park=6913 copy=1982 round=83590 cyc
+[rr] t=1s c0=21844000 c1=22188000 rounds=1
+[dc] round 1: parking...
+[dc]   parked
+[dc]   copied
+[dc]   synced
+[dc] round 1 done: park=532Guru Meditation Error: Core  1 panic'ed (Illegal instruction). Exception was unhandled.
+
+Core  1 register dump:
+MEPC    : 0x4ff21c0c  RA      : 0x4ff21986  SP      : 0x4ffbc290  GP      : 0x4ff2fc80  
+TP      : 0x4ffbc2e0  T0      : 0x4ff2f000  T1      : 0x0ecbeb91  T2      : 0x0000010a  
+S0/FP   : 0x09c8ca90  S1      : 0x00000000  A0      : 0x000007d0  A1      : 0x00000000  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000  
+A6      : 0x00000000  A7      : 0x00000000  S2      : 0x00000000  S3      : 0x00000000  
+S4      : 0x00000000  S5      : 0x00000000  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x00000000  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x000007d0  
+MSTATUS : 0x00011881  MTVEC   : 0x4ff20003  MCAUSE  : 0x00000002  MTVAL   : 0x00000000  
+MHARTID : 0x00000001  
+
+Stack memory:
+4ffbc290: 0x400077f8 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x4ff26050
+4ffbc2b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc2d0: 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000000 0x4ffbb304 0x4ffbb304 0x00000000
+4ffbc2f0: 0x00000000 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000160 0x4ffbc210 0x00000000
+4ffbc310: 0x4ff31350 0x4ff31350 0x4ffbc308 0x4ff31348 0x00000014 0x00000000 0x00000000 0x4ffbc308
+4ffbc330: 0x00000000 0x00000005 0x4ffbb304 0x00003163 0x00000000 0x00000000 0x00000000 0x00000001
+4ffbc350: 0x4ffbc300 0x00000005 0x00000000 0x00000000 0x00000000 0x00000000 0x4ff324a8 0x4ff32510
+4ffbc370: 0x4ff32578 0x00000000 0x00000000 0x00000001 0x00000000 0x00000000 0x00000000 0x40007602
+4ffbc390: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3d0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3f0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc410: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc430: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc450: 0x00000000 0x00000000 0x00000000 0x663e06f6 0xc46cf616 0x4ffbc300 0x00000010 0x4ffbc52c
+4ffbc470: 0x00000000 0x00000000 0x4ffbc480 0x00000088 0x00000000 0x4ffbc50c 0x00000000 0x00000000
+4ffbc490: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4d0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4f0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x4ffbc478 0x0000001c 0x00000000
+4ffbc510: 0x00000001 0x00000002 0x00000000 0x00000002 0x5a0be511 0x00100048 0x00000018 0x00000031
+4ffbc530: 0x00000000 0x00000001 0x00000000 0x00000000 0x00000000 0x00003665 0x4ffbafd4 0x4ffbafd4
+4ffbc550: 0x6492e4c2 0x1a2da46c 0xed4c3413 0xc1505b24 0x0934ae8a 0xc7145c21 0xf4446b66 0xf14785b6
+4ffbc570: 0x325fd76a 0x7c385341 0x9129a2f9 0x197124a2 0x1e6310f9 0x10667cc3 0xc1a74bcb 0x8bbe01a6
+4ffbc590: 0xe7a3c85b 0x7c7cab4f 0x31d2c099 0x17eaec24 0xc03a9310 0x35ed7b81 0x5f927b83 0x06b1a4ce
+4ffbc5b0: 0x772ea251 0x7f76547f 0x414bb97e 0x03cd609a 0x58de89e6 0xdc88e4ec 0x10747a51 0x74277791
+4ffbc5d0: 0xb0c7925a 0x764f707c 0x2cdcf453 0xe1d3e034 0x9ad72a41 0x10050ded 0xbf462edd 0x764ff517
+4ffbc5f0: 0x0f6c7ae6 0xc64dfeff 0xf04c8ce8 0x5244f10e 0x087ba139 0x9b7824e7 0x0a6c11f7 0xdb30c4eb
+4ffbc610: 0xf17a0e66 0x5196e916 0x98fffcc7 0xece3678f 0x270d2d4c 0xd9bbf172 0x838da870 0x249ac86c
+4ffbc630: 0x0a270203 0x95712a55 0xef44aa30 0x759212f6 0xdbb64dc5 0xe9e0b3b0 0x9a9ea17f 0xefc20dfd
+4ffbc650: 0x96d2f6d1 0x12fcd8cf 0x26dd9e6f 0x7a7753d6 0x26c94cbb 0xb1463798 0x1d2b6c3f 0x6669f779
+4ffbc670: 0xcb624465 0x49cc4841 0x7cc7213d 0x52745480 0xf32408ac 0x5727f43b 0x29cd020e 0x9724c0d6
+
+
+
+ELF file SHA256: e6d59443a
+
+Rebooting...
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x4fc0a06a
+Core1 Saved PC:0x4ff23092
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1560
+load:0x4ffac2c0,len:0xfec
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (33) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (33) boot: compile time Dec 14 2026 17:40:01
+I (34) boot: chip revision: v3.2
+I (35) boot.esp32p4: SPI Speed      : 80MHz
+I (37) boot.esp32p4: SPI Mode       : DIO
+I (41) boot.esp32p4: SPI Flash Size : 2MB
+I (45) boot: Partition Table:
+I (47) boot: ## Label            Usage          Type ST Offset   Length
+I (54) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (60) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (67) boot:  2 factory          factory app      00 00 00010000 00100000
+I (74) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=07b34h ( 31540) map
+I (86) esp_image: segment 1: paddr=00017b5c vaddr=30100000 size=001d4h (   468) load
+I (89) esp_image: segment 2: paddr=00017d38 vaddr=301001e0 size=00048h (    72) load
+I (96) esp_image: segment 3: paddr=00017d88 vaddr=4ff20000 size=08290h ( 33424) load
+I (109) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=12640h ( 75328) map
+I (121) esp_image: segment 5: paddr=00032668 vaddr=4ff28290 size=071dch ( 29148) load
+I (127) esp_image: segment 6: paddr=0003984c vaddr=4ff2f480 size=01c78h (  7288) load
+I (132) boot: Loaded app from partition at offset 0x10000
+I (144) cpu_start: Multicore app
+I (154) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (154) cpu_start: Pro cpu start user code
+I (154) cpu_start: cpu freq: 400000000 Hz
+I (156) app_init: Application information:
+I (160) app_init: Project name:     zcmt_bench_dc
+I (164) app_init: App version:      1
+I (168) app_init: Compile time:     Dec 14 2026 17:39:15
+I (173) app_init: ELF file SHA256:  e6d59443a...
+I (177) app_init: ESP-IDF:          a45de8cc
+I (181) efuse_init: Min chip rev:     v3.1
+I (185) efuse_init: Max chip rev:     v3.99 
+I (189) efuse_init: Chip rev:         v3.2
+I (193) heap_init: Initializing. RAM available for dynamic allocation:
+I (199) heap_init: At 4FF327E0 len 000887E0 (545 KiB): RETENT_RAM
+I (205) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (210) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (215) heap_init: At 30100228 len 00001DD8 (7 KiB): SPM
+I (221) spi_flash: detected chip: gd
+I (223) spi_flash: flash io: dio
+W (226) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (245) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (252) main_task: Started on CPU0
+I (252) main_task: Calling app_main()
+
+==== G11 dual-core bench (ESP32-P4, IPC-park RR) ====
+[probe] esp_ipc_call(1, empty) ...
+[probe] rc=0 (0=OK)
+MWDT0/1 disarmed
+setup rc=0 (jvt ok)
+w1 empty
+w2 jalt
+w3 done
+
+-- dual-core RR demo: core0+core1 both cm.jalt, 600ms moves --
+[dc] core1 task created
+[dc] starting baseline 6s
+[dc][base] t=1s c0=21854000 c1=22192000
+[dc][base] t=2s c0=43700000 c1=44382000
+[dc][base] t=3s c0=65550000 c1=66572000
+[dc][base] t=4s c0=87402000 c1=88764000
+[dc][base] t=5s c0=109254000 c1=110954000
+[dc][base] t=6s c0=131106000 c1=133146000
+[dc] baseline done
+[dc] round 0: parking...
+[dc]   parked
+[dc]   copied
+[dc]   synced
+[dc] round 0 done: park=6931 copy=1988 round=83560 cyc
+[rr] t=1s c0=21842000 c1=22188000 rounds=1
+[dc] round 1: parking...
+[dc]   parked
+[dc]   copied
+[dc]   synced
+[dc] round 1 done: park=532Guru Meditation Error: Core  1 panic'ed (Illegal instruction). Exception was unhandled.
+
+Core  1 register dump:
+MEPC    : 0x4ff21c00  RA      : 0x4ff21986  SP      : 0x4ffbc290  GP      : 0x4ff2fc80  
+TP      : 0x4ffbc2e0  T0      : 0x4ff2f000  T1      : 0x0ed55186  T2      : 0x00000039  
+S0/FP   : 0x09c8d260  S1      : 0x00000000  A0      : 0x000007d0  A1      : 0x00000000  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000  
+A6      : 0x00000000  A7      : 0x00000000  S2      : 0x00000000  S3      : 0x00000000  
+S4      : 0x00000000  S5      : 0x00000000  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x00000000  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x000007d0  
+MSTATUS : 0x00011881  MTVEC   : 0x4ff20003  MCAUSE  : 0x00000002  MTVAL   : 0x00000000  
+MHARTID : 0x00000001  
+
+Stack memory:
+4ffbc290: 0x400077f8 0x00000000 0x00000000 0x000007d0 0x00000000 0x00000000 0x00000000 0x4ff26050
+4ffbc2b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc2d0: 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000000 0x4ffbb304 0x4ffbb304 0x00000000
+4ffbc2f0: 0x00000000 0x00000000 0xa5a5a5a5 0xa5a5a5a5 0xa5a5a5a5 0x00000160 0x4ffbc210 0x00000000
+4ffbc310: 0x4ff31350 0x4ff31350 0x4ffbc308 0x4ff31348 0x00000014 0x00000000 0x00000000 0x4ffbc308
+4ffbc330: 0x00000000 0x00000005 0x4ffbb304 0x00003163 0x00000000 0x00000000 0x00000000 0x00000001
+4ffbc350: 0x4ffbc300 0x00000005 0x00000000 0x00000000 0x00000000 0x00000000 0x4ff324a8 0x4ff32510
+4ffbc370: 0x4ff32578 0x00000000 0x00000000 0x00000001 0x00000000 0x00000000 0x00000000 0x40007602
+4ffbc390: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3d0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc3f0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc410: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc430: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc450: 0x00000000 0x00000000 0x00000000 0x663e06f6 0xc46cf616 0x4ffbc300 0x00000010 0x4ffbc52c
+4ffbc470: 0x00000000 0x00000000 0x4ffbc480 0x00000088 0x00000000 0x4ffbc50c 0x00000000 0x00000000
+4ffbc490: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4b0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4d0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+4ffbc4f0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x4ffbc478 0x0000001c 0x00000000
+4ffbc510: 0x00000001 0x00000002 0x00000000 0x00000002 0x45e4e69f 0x00080026 0x00000018 0x00000031
+4ffbc530: 0x00000000 0x00000001 0x00000000 0x00000000 0x00000000 0x00003665 0x4ffbafd4 0x4ffbafd4
+4ffbc550: 0x6492e4c2 0x1a2da46c 0xed4c3413 0xc1505b24 0x0934ae8a 0xc7145c21 0xf4446b66 0xf14785b6
+4ffbc570: 0x325fd76a 0x7c385341 0x9129a2f9 0x197124a2 0x1e6310f9 0x10667cc3 0xc1a74bcb 0x8bbe01a6
+4ffbc590: 0xe7a3c85b 0x7c7cab4f 0x31d2c099 0x17eaec24 0xc03a9310 0x35ed7b81 0x5f927b83 0x06b1a4ce
+4ffbc5b0: 0x772ea251 0x7f76547f 0x414bb97e 0x03cd609a 0x58de89e6 0xdc88e4ec 0x10747a51 0x74277791
+4ffbc5d0: 0xb0c7925a 0x764f707c 0x2cdcf453 0xe1d3e034 0x9ad72a41 0x10050ded 0xbf462edd 0x764ff517
+4ffbc5f0: 0x0f6c7ae6 0xc64dfeff 0xf04c8ce8 0x5244f10e 0x087ba139 0x9b7824e7 0x0a6c11f7 0xdb30c4eb
+4ffbc610: 0xf17a0e66 0x5196e916 0x98fffcc7 0xece3678f 0x270d2d4c 0xd9bbf172 0x838da870 0x249ac86c
+4ffbc630: 0x0a270203 0x95712a55 0xef44aa30 0x759212f6 0xdbb64dc5 0xe9e0b3b0 0x9a9ea17f 0xefc20dfd
+4ffbc650: 0x96d2f6d1 0x12fcd8cf 0x26dd9e6f 0x7a7753d6 0x26c94cbb 0xb1463798 0x1d2b6c3f 0x6669f779
+4ffbc670: 0xcb624465 0x49cc4841 0x7cc7213d 0x52745480 0xf32408ac 0x5727f43b 0x29cd020e 0x9724c0d6
+
+
+
+ELF file SHA256: e6d59443a
+
+Rebooting...
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x4fc0a06a
+Core1 Saved PC:0x4ff23092
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1560
+load:0x4ffac2c0,len:0xfec
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (33) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (33) boot: compile time Dec 14 2026 17:40:01
+I (34) boot: chip revision: v3.2
+I (35) boot.esp32p4: SPI Speed      : 80MHz
+I (37) boot.esp32p4: SPI Mode       : DIO
+I (41) boot.esp32p4: SPI Flash Size : 2MB
+I (45) boot: Partition Table:
+I (47) boot: ## Label            Usage          Type ST Offset   Length
+I (54) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (60) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (67) boot:  2 factory          factory app      00 00 00010000 00100000
+I (74) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=07b34h ( 31540) map
+I (86) esp_image: segment 1: paddr=00017b5c vaddr=30100000 size=001d4h (   468) load
+I (89) esp_image: segment 2: paddr=00017d38 vaddr=301001e0 size=00048h (    72) load
+I (96) esp_image: segment 3: paddr=00017d88 vaddr=4ff20000 size=08290h ( 33424) load
+I (109) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=12640h ( 75328) map
+I (121) esp_image: segment 5: paddr=00032668 vaddr=4ff28290 size=071dch ( 29148) load
+I (127) esp_image: segment 6: paddr=0003984c vaddr=4ff2f480 size=01c78h (  7288) load
+I (132) boot: Loaded app from partition at offset 0x10000
+I (144) cpu_start: Multicore app
+I (154) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (154) cpu_start: Pro cpu start user code
+I (154) cpu_start: cpu freq: 400000000 Hz
+I (156) app_init: Application information:
+I (160) app_init: Project name:     zcmt_bench_dc
+I (164) app_init: App version:      1
+I (168) app_init: Compile time:     Dec 14 2026 17:39:15
+I (173) app_init: ELF file SHA256:  e6d59443a...
+I (177) app_init: ESP-IDF:          a45de8cc
+I (181) efuse_init: Min chip rev:     v3.1
+I (185) efuse_init: Max chip rev:     v3.99 
+I (189) efuse_init: Chip rev:         v3.2
+I (193) heap_init: Initializing. RAM available for dynamic allocation:
+I (199) heap_init: At 4FF327E0 len 000887E0 (545 KiB): RETENT_RAM
+I (205) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (210) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (215) heap_init: At 30100228 len 00001DD8 (7 KiB): SPM
+I (221) spi_flash: detected chip: gd
+I (224) spi_flash: flash io: dio
+W (226) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (245) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (252) main_task: Started on CPU0
+I (252) main_task: Calling app_main()
+
+==== G11 dual-core bench (ESP32-P4, IPC-park RR) ====
+[probe] esp_ipc_call(1, empty) ...
+[probe] rc=0 (0=OK)
+MWDT0/1 disarmed
+setup rc=0 (jvt ok)
+w1 empty
+w2 jalt
+w3 done
+
+-- dual-core RR demo: core0+core1 both cm.jalt, 600ms moves --
+[dc] core1 task created
+[dc] starting baseline 6s
+[dc][base] t=1s c0=21854000 c1=22192000
+[dc][base] t=2s c0=43700000 c1=44382000
+[dc][base] t=3s c0=65550000 c1=66572000
+[dc][base] t=4s c0=87402000 c1=88764000
+[dc][base] t=5s c0=109254000 c1=110954000
+[dc][base] t=6s c0=131106000 c1=133144000
+[dc] baseline done
+[dc] round 0: parking...
+[dc]   parked
+[dc]   copied
+[dc]   synced
+[dc] round 0 doneGuru Meditation Error: Core  1 panic'ed (Illegal instruction). Exception was unhandled.
+
+Core  1 register dump:
+MEPC    : 0x4ff21b00  RA      : 0x4ff21986  SP      : 0x4ffbc290  GP      : 0x4ff2fc80  
+TP      : 0x4ffbc2e0  T0      : 0x4ff2f000  T1      : 0x0d996885  T2      : 0x000002c4  
+S0/FP   : 0x08fdc200  S1      : 0x00000000  A0      : 0x000007d0  A1      

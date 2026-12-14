@@ -32,6 +32,16 @@
 - verify：抹掉种子函数体后 1000 次调用全落新地址（表项更新可见性 OK）
 - 对比按调用次数重排 K=100 → +734%；**时间驱动才是不开销约束的正确设计**，周期由威胁模型决定（攻击窗口：HARM 实测 JIT-ROP ~600ms）
 
+### 双核重随机化（G:\esp\zcmt_bench_dc，方案 A：IPI 停等，2026-12-14 完测）
+机制：核 0 搬移前 `esp_ipc_call(1, park_fn)` 把核 1 停在 IPC 任务里；搬移完成后核 1 在 park_fn 内本地做缓存同步（esp_cache_msync M2C I/D + fence.i + jvt 重写）再放行。双核同时 cm.jalt 打同一槽位 32，jvt CSR 与 MHCR **每核一份**，核 1 必须自刷。
+| 配置 | core0 | core1 | 说明 |
+|---|---|---|---|
+| 600ms 周期 | **-0.06%**（两次复测一致） | **-0.01%** | park avg 15.5µs/max 21.4µs；round avg 34µs/max 39.4µs |
+| 50ms 高频压力档 | **-0.61%/-0.60%**（复测一致） | **-0.09%** | 6 秒 120 轮，park avg 16.3µs/max 17.5µs；round avg 34.6µs/max 39.3µs |
+- 全程零 panic，verify core0/core1 双 OK；round 占墙钟 0.0006%。
+- **GRACE-WIPE（宽限擦除，重要发现）**：P4 远端核取指路径上的陈旧表项**无法用 ISA 层手段清除**（I-cache/D-cache 失效、fence.i、jvt CSR 重写、哨兵翻转、核 1 预测器关，逐一试过全无效）。解法：搬移后不立即抹旧缓冲，靠 ping-pong 下一轮覆写自然"杀死"旧地址；陈旧表项永远落在字节相同的有效旧代码上，宽限期=一个重排周期。
+- 对比：HARM 双核未做（TrustZone-M 单核方案），此处为零开销额外优势。
+
 ### CoreMark（G:\esp\coremark_p4，3 次取中位，波动 ±0.05%）
 | 配置 | 分数 | 相对 |
 |---|---|---|
@@ -70,6 +80,10 @@ B2 比 B1 快的原因：SRAM 执行略快于 flash XIP（与 HARM 在 LPC55 上
 12. **GCC14 esp fork 不自动生成 cm.jalt**（实测），需后处理补丁（见下 zpatch.py）。
 13. cm.jt 无链接，callee 不能 ret，跳回点必须是 cm.jt 下一条指令（写成跳回 cm.jt 本身=死循环）。
 14. 板卡在主机 COM5 直连；VM(192.168.124.104) 无 USB 设备，勿把测试路由到 VM。
+15. **裸 mstatus MIE 开关破坏跨核路径（坑 10 双核版）**：bench_jalt 里 `csrci mstatus,8` 会让 esp_ipc_call 永久挂死（跨核 yield/notify 被破坏）。双核阶段全部改用 bench_jalt_ie（无 mstatus 开关的爆发循环版）。
+16. **esp_ipc_call 挂死第二根因**：CONFIG_ESP_IPC_USES_CALLERS_PRIORITY=y 时 IPC 回调以调用者优先级执行，被更高优先级任务永久压住 → 必须关。IPC 任务栈默认 1024B 装不下 park_fn 的 msync/printf，需 CONFIG_ESP_IPC_TASK_STACK_SIZE=4096。
+17. **P4 远端核取指路径陈旧表项不可清**（见 GRACE-WIPE）：M2C I+D 失效 + fence.i + CSR 重写只对本核有效，另一核 I-fetch 路径的旧表项无 ISA 层清除手段，只能宽限覆写。
+18. HP_WDT 复位（rst:0x7）：park_fn 用瞬时翻转标志握手会漏拍；改为消费者清除协议（mover 置 1，park_fn 消费后清 0）。
 
 ## 四、安全架构共识（已讨论定稿，实验未做）
 
@@ -83,7 +97,7 @@ B2 比 B1 快的原因：SRAM 执行略快于 flash XIP（与 HARM 在 LPC55 上
 
 1. 旧缓冲抹零后未做行级 cache 失效（同代码副本使陈旧 I-cache 执行无功能影响，严格安全口径须补）。
 2. flash 原始函数体不可抹（内存映射只读）= 残余地址面。
-3. 单核验证；双核版需核间同步（搬移前让另一核暂停经过热点区的调用），机制可行数字未测。
+3. ~~单核验证~~；双核版已实测（2026-12-14，IPI 停等 + 宽限擦除，600ms -0.06%/-0.01%，50ms -0.61%/-0.09%，零崩溃）。遗留：核 1 在 park 窗口内整核暂停（几十 µs），正式部署需评估对实时任务的暂停可见性。
 4. U 态 + PMP 仅执行链路未实现验证（ESP-IDF 默认不开 U 态，需手写 PMP CSR）。
 5. 攻击实验未做：HARM 式"植入漏洞实测攻击窗口"是投稿的分水岭，纯性能数字不够。
 
@@ -96,7 +110,7 @@ B2 比 B1 快的原因：SRAM 执行略快于 flash XIP（与 HARM 在 LPC55 上
 5. U 态 + PMP 仅执行实验（设计共识见第四节，被暂停中）。
 6. Guru Meditation 转储定位（MCAUSE=0xdeadc0de，每遍同位置出现，不影响结果）。
 7. mini bench 五项测试的 cache 同步描述补注记（最小同步认知修正，见坑 11）。
-8. 双核版；能耗评估（HARM 用电流采样，BEEBS/CoreMark/PinLock）。
+8. ~~双核版~~ **已完成**（2026-12-14：方案 A IPI 停等 + GRACE-WIPE，见第二节双核小节）；能耗评估（HARM 用电流采样，BEEBS/CoreMark/PinLock）仍待做。
 9. 256 项表外函数处理 / 32 槽 cm.jt 返回桩聚类复用（返回跳板复用 jvt 表方案：call 点重写 ra←返回桩地址，ret→cm.jt 槽→真实返回点，零新增硬件；32 槽够不够=原型第一验证项）。
 
 ## 七、环境与命令
@@ -106,6 +120,13 @@ B2 比 B1 快的原因：SRAM 执行略快于 flash XIP（与 HARM 在 LPC55 上
 cmd /c "set MSYSTEM=&& set IDF_TOOLS_PATH=G:\esp\idf_tools&& call G:\esp\esp-idf\export.bat >nul 2>&1&& cd /d G:\esp\coremark_p4&& idf.py build"
 python main/zpatch.py        # 在工程目录下，补丁管线
 # 再跑一次 idf.py build      # jvt_gen.c/重定位表进固件
+```
+
+### zcmt_bench_dc 构建（WorkBuddy 工具沙箱禁 cmd.exe，用 PowerShell 原生环境变量，pyenv 的 python 会抢 PATH 必须用 IDF 自带 python）
+```
+$env:IDF_PATH="G:\esp\esp-idf"; $env:IDF_TOOLS_PATH="G:\esp\idf_tools"
+$env:PATH="G:\esp\idf_tools\tools\riscv32-esp-elf\esp-14.4.0_20261030\riscv32-esp-elf\bin;G:\esp\idf_tools\tools\cmake\3.30.2\bin;G:\esp\idf_tools\tools\ninja\1.12.1;C:\Windows\System32;$env:PATH"
+& G:\esp\idf_tools\python_env\idf5.5_py3.13_env\Scripts\python.exe G:\esp\esp-idf\tools\idf.py -p COM5 build|flash
 ```
 
 ### 烧录 + 串口抓取（不进交互 monitor）
@@ -125,13 +146,16 @@ UNICORE=y、CONFIG_ESP_INT_WDT=n、TASK_WDT=n（coremark_p4 另有 TASK 栈 8192
 - `zcmt_bench\` — 密集调用微基准（bench_hw.S + bench_main.c；build\hello_world.bin 就是它的产物）
 - `coremark_p4\` — CoreMark 移植 + 补丁管线（main/zpatch.py：compile_commands 取参数→gcc -S→`call <sym>` 替换为 `.2byte 0xa082|((slot-32)<<2)`+3×c.nop→回写 obj→objdump -t 收尺寸→生成 jvt_gen.c + rr_cluster 表；main/jvt_gen.c 表+双缓冲；main/rr_reloc.c ping-pong 重排；RELOC_EXCLUDE 含函数指针函数/libc/libgcc/rr_tick 自身）
 - `bench_src\coremark` + `beebs\` — 已克隆的源码（待办①用）
+- `zcmt_bench_dc\` — 双核重随机化 bench（bench_hw.S 含 bench_jalt_ie；bench_main.c 双核 demo；sdkconfig：UNICORE=n、IPC_CALLERS_PRIORITY=n、IPC 栈 4096、WDT 全关）
 
 ### 本文件夹
 - `Zcmt_工作总览.md` — 本文档
 - `Zcmt_P4_CoreMark_BEEBS_测试方案.md` — 完整测试方案（含第八节结果表格）
 - `logs\bench_predon.txt` — 预测器分项使能实验串口存档
 - `logs\bench_dense_600ms.txt` — 密集调用 600ms 重排复测串口存档（6 遍）
+- `logs\dc_50ms_run1.txt` / `dc_50ms_run2.txt` — 双核 50ms 压力档存档（两次复测）
 - `scripts\capture_serial.py` — 串口抓取脚本（150s，RTS 复位）
+- `scripts\capture_bench.py` — 参数化串口抓取（秒数可调，双核 bench 用）
 - `memory_ref\` — 原始工作日志摘录（12-08/11/13 中 Zcmt 相关段落）
 
 ### 旧项目（fr_layout，创新点检索主线，勿混淆）

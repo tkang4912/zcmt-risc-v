@@ -1,0 +1,182 @@
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1560
+load:0x4ffac2c0,len:0xfec
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (25) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (26) boot: compile time Dec 14 2026 17:40:01
+I (27) boot: chip revision: v3.2
+I (27) boot.esp32p4: SPI Speed      : 80MHz
+I (30) boot.esp32p4: SPI Mode       : DIO
+I (33) boot.esp32p4: SPI Flash Size : 2MB
+I (37) boot: Partition Table:
+I (40) boot: ## Label            Usage          Type ST Offset   Length
+I (46) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (53) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (59) boot:  2 factory          factory app      00 00 00010000 00100000
+I (67) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=07ab4h ( 31412) map
+I (79) esp_image: segment 1: paddr=00017adc vaddr=30100000 size=001d4h (   468) load
+I (82) esp_image: segment 2: paddr=00017cb8 vaddr=301001e0 size=00048h (    72) load
+I (89) esp_image: segment 3: paddr=00017d08 vaddr=4ff20000 size=08310h ( 33552) load
+I (102) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=12518h ( 75032) map
+I (116) esp_image: segment 5: paddr=00032540 vaddr=4ff28310 size=0711ch ( 28956) load
+I (122) esp_image: segment 6: paddr=00039664 vaddr=4ff2f480 size=01c78h (  7288) load
+I (128) boot: Loaded app from partition at offset 0x10000
+I (137) cpu_start: Multicore app
+I (147) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (148) cpu_start: Pro cpu start user code
+I (148) cpu_start: cpu freq: 400000000 Hz
+I (150) app_init: Application information:
+I (153) app_init: Project name:     zcmt_bench_dc
+I (158) app_init: App version:      1
+I (161) app_init: Compile time:     Dec 14 2026 17:39:15
+I (166) app_init: ELF file SHA256:  3c437c2a0...
+I (171) app_init: ESP-IDF:          a45de8cc
+I (175) efuse_init: Min chip rev:     v3.1
+I (178) efuse_init: Max chip rev:     v3.99 
+I (182) efuse_init: Chip rev:         v3.2
+I (186) heap_init: Initializing. RAM available for dynamic allocation:
+I (193) heap_init: At 4FF327E0 len 000887E0 (545 KiB): RETENT_RAM
+I (198) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (204) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (209) heap_init: At 30100228 len 00001DD8 (7 KiB): SPM
+I (215) spi_flash: detected chip: gd
+I (217) spi_flash: flash io: dio
+W (220) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (232) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (239) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (245) main_task: Started on CPU0
+I (245) main_task: Calling app_main()
+
+==== G11 dual-core bench (ESP32-P4, IPC-park RR) ====
+setup rc=0 (jvt ok)
+w1 empty
+w2 jalt
+w3 done
+
+-- dual-core RR demo: core0+core1 both cm.jalt, 600ms moves --
+[dc] core1 task created
+[dc] starting baseline 6s
+[dc][base] t=1s c0=21842000 c1=22178000
+[dc][base] t=2s c0=43676000 c1=44354000
+[dc][base] t=3s c0=65514000 c1=66528000
+[dc][base] t=4s c0=87354000 c1=88704000
+E (5265) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (5265) task_wdt:  - IDLE1 (CPU 1)
+E (5265) task_wdt: Tasks currently running:
+E (5265) task_wdt: CPU 0: main
+E (5265) task_wdt: CPU 1: c1
+E (5265) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x4ff21968  RA      : 0x4ff21952  SP      : 0x4ffbc290  GP      : 0x4ff2fc80  
+TP      : 0x4ffbc2e0  T0      : 0x4ff2f000  T1      : 0x09c57c49  T2      : 0x00000000  
+S0/FP   : 0x06a16340  S1      : 0x00000000  A0      : 0x00008ca6  A1      : 0x00000000  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000  
+A6      : 0x00000000  A7      : 0x00000000  S2      : 0x00000000  S3      : 0x00000000  
+S4      : 0x00000000  S5      : 0x00000000  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x00000000  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x7a80fd15  T4      : 0x7a8189bb  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[dc][base] t=5s c0=108872000 c1=108204000
+[dc][base] t=6s c0=130710000 c1=130382000
+[dc] baseline done
+[dc] round 0: parking...
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0x7 (HP_SYS_HP_WDT_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x4ff26c78
+Core1 Saved PC:0x4ff22ff0
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1560
+load:0x4ffac2c0,len:0xfec
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (32) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (32) boot: compile time Dec 14 2026 17:40:01
+I (33) boot: chip revision: v3.2
+I (34) boot.esp32p4: SPI Speed      : 80MHz
+I (36) boot.esp32p4: SPI Mode       : DIO
+I (40) boot.esp32p4: SPI Flash Size : 2MB
+W (44) boot.esp32p4: CPU has been reset by WDT.
+I (48) boot: Partition Table:
+I (51) boot: ## Label            Usage          Type ST Offset   Length
+I (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (70) boot:  2 factory          factory app      00 00 00010000 00100000
+I (77) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=07ab4h ( 31412) map
+I (89) esp_image: segment 1: paddr=00017adc vaddr=30100000 size=001d4h (   468) load
+I (92) esp_image: segment 2: paddr=00017cb8 vaddr=301001e0 size=00048h (    72) load
+I (100) esp_image: segment 3: paddr=00017d08 vaddr=4ff20000 size=08310h ( 33552) load
+I (112) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=12518h ( 75032) map
+I (124) esp_image: segment 5: paddr=00032540 vaddr=4ff28310 size=0711ch ( 28956) load
+I (130) esp_image: segment 6: paddr=00039664 vaddr=4ff2f480 size=01c78h (  7288) load
+I (135) boot: Loaded app from partition at offset 0x10000
+I (147) cpu_start: Multicore app
+I (157) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (158) cpu_start: Pro cpu start user code
+I (158) cpu_start: cpu freq: 400000000 Hz
+I (159) app_init: Application information:
+I (163) app_init: Project name:     zcmt_bench_dc
+I (168) app_init: App version:      1
+I (171) app_init: Compile time:     Dec 14 2026 17:39:15
+I (176) app_init: ELF file SHA256:  3c437c2a0...
+I (180) app_init: ESP-IDF:          a45de8cc
+I (184) efuse_init: Min chip rev:     v3.1
+I (188) efuse_init: Max chip rev:     v3.99 
+I (192) efuse_init: Chip rev:         v3.2
+I (196) heap_init: Initializing. RAM available for dynamic allocation:
+I (202) heap_init: At 4FF327E0 len 000887E0 (545 KiB): RETENT_RAM
+I (208) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (214) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (219) heap_init: At 30100228 len 00001DD8 (7 KiB): SPM
+I (224) spi_flash: detected chip: gd
+I (227) spi_flash: flash io: dio
+W (230) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (242) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (249) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (255) main_task: Started on CPU0
+I (255) main_task: Calling app_main()
+
+==== G11 dual-core bench (ESP32-P4, IPC-park RR) ====
+setup rc=0 (jvt ok)
+w1 empty
+w2 jalt
+w3 done
+
+-- dual-core RR demo: core0+core1 both cm.jalt, 600ms moves --
+[dc] core1 task created
+[dc] starting baseline 6s
+[dc][base] t=1s c0=21840000 c1=22176000
+[dc][base] t=2s c0=43674000 c1=44352000
+[dc][base] t=3s c0=65514000 c1=66528000
+[dc][base] t=4s c0=87354000 c1=88704000
+E (5275) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (5275) task_wdt:  - IDLE1 (CPU 1)
+E (5275) task_wdt: Tasks currently running:
+E (5275) task_wdt: CPU 0: main
+E (5275) task_wdt: CPU 1: c1
+E (5275) task_wdt: Print CPU 1 registers
+Core  1 register dump:
+MEPC    : 0x4ff21968  RA      : 0x4ff21952  SP      : 0x4ffbc290  GP      : 0x4ff2fc80  
+TP      : 0x4ffbc2e0  T0      : 0x4ff2f000  T1      : 0x09dea8aa  T2      : 0x00000000  
+S0/FP   : 0x06a16b10  S1      : 0x00000000  A0      : 0x00008ca4  A1      : 0x00000000  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000  
+A6      : 0x00000000  A7      : 0x00000000  S2      : 0x00000000  S3      : 0x00000000  
+S4      : 0x00000000  S5      : 0x00000000  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x00000000  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x7bf5ff17  T4      : 0x7bf68bbb  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00021888  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000001  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[dc][base] t=5s c0=108872000 c1=108206000
+[dc][base] t=6s c0=130710000 c1=130382000
+[dc] baseline done
+[dc] round 0: parking...
+[dc] round 0 done: park=15499 copy=1987 round=26533 cyc
+[rr] t=1s c0=21826000 c1=22176000 rounds=1
+[dc] round 1: parking...
