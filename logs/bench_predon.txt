@@ -1,0 +1,148 @@
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1580
+load:0x4ffac2c0,len:0x1004
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (25) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (26) boot: compile time Dec 11 2026 16:48:56
+W (26) boot: Unicore bootloader
+I (27) boot: chip revision: v3.2
+I (29) boot.esp32p4: SPI Speed      : 80MHz
+I (33) boot.esp32p4: SPI Mode       : DIO
+I (36) boot.esp32p4: SPI Flash Size : 2MB
+I (40) boot: Partition Table:
+I (43) boot: ## Label            Usage          Type ST Offset   Length
+I (49) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (56) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (62) boot:  2 factory          factory app      00 00 00010000 00100000
+I (70) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=07940h ( 31040) map
+I (82) esp_image: segment 1: paddr=00017968 vaddr=30100000 size=001d4h (   468) load
+I (85) esp_image: segment 2: paddr=00017b44 vaddr=301001e0 size=00044h (    68) load
+I (92) esp_image: segment 3: paddr=00017b90 vaddr=4ff20000 size=08488h ( 33928) load
+I (105) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=12228h ( 74280) map
+I (118) esp_image: segment 5: paddr=00032250 vaddr=4ff28488 size=05a30h ( 23088) load
+I (124) esp_image: segment 6: paddr=00037c88 vaddr=4ff2df00 size=01a90h (  6800) load
+I (129) boot: Loaded app from partition at offset 0x10000
+I (140) cpu_start: Unicore app
+I (140) cpu_start: Single core mode
+I (150) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (150) cpu_start: Pro cpu start user code
+I (151) cpu_start: cpu freq: 400000000 Hz
+I (152) app_init: Application information:
+I (156) app_init: Project name:     hello_world
+I (161) app_init: App version:      1
+I (164) app_init: Compile time:     Dec 11 2026 16:48:26
+I (169) app_init: ELF file SHA256:  853afa57c...
+I (173) app_init: ESP-IDF:          a45de8cc
+I (177) efuse_init: Min chip rev:     v3.1
+I (181) efuse_init: Max chip rev:     v3.99 
+I (185) efuse_init: Chip rev:         v3.2
+I (189) heap_init: Initializing. RAM available for dynamic allocation:
+I (195) heap_init: At 4FF30960 len 0008A660 (553 KiB): RETENT_RAM
+I (201) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (206) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (211) heap_init: At 30100224 len 00001DDC (7 KiB): SPM
+I (217) spi_flash: detected chip: gd
+I (220) spi_flash: flash io: dio
+W (223) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (235) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (241) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (248) main_task: Started on CPU0
+I (248) main_task: Calling app_main()
+
+==== G11 overhead bench (ESP32-P4, 3 configs) ====
+setup rc=0 (jvt ok)
+w1 empty
+w2 direct
+w3 indreg
+w4 indmem
+w5 jalt
+w6 jt
+w7 done
+calls executed: 1200000
+
+-- per-call cycles PREDICTOR OFF (N=100000, min of 3; loop-only 5.00/call) --
+A0 direct jal        :  1799998 raw  18.00/call  net 13.00
+A1 indirect jalr reg :  1900000 raw  19.00/call  net 14.00
+A2 indirect lw+jalr  :  2100000 raw  21.00/call  net 16.00
+B  cm.jalt (static)  :  2500000 raw  25.00/call  net 20.00
+
+-- predictor stepwise enable (lockup hunt), MHCR=0 --
+>> enabling MHCR bit4  (0x010) ...
+   survived: jalt 21.00 raw/call, jt 21.00 raw/call
+>> enabling MHCR bit5  (0x020) ...
+   survived: jalt 20.00 raw/call, jt 20.00 raw/call
+>> enabling MHCR bit12 (0x1000) ...
+   survived: jalt 18.00 raw/call, jt 18.00 raw/call
+-- predictor fully on (MHCR=0x1030), re-measuring all dispatches --
+-- per-call cycles PREDICTOR ON (N=100000, min of 3; loop-only 3.00) --
+A0 direct jal        : net 6.00
+A1 indirect jalr reg : net 9.00
+A2 indirect lw+jalr  : net 11.00
+B  cm.jalt (static)  : net 15.00
+B' cm.jt   (static)  : net 15.00
+C  cm.jalt (moved)   :  1800027 raw  18.00/call  net 13.00  cnt+=300000
+
+-- one relocation (64B copy+redirect+64B wipe+cache sync) --
+zcmt move : 6688 cycles (16.72 us @400MHz)
+ptr  move : 5599 cycles (14.00 us @400MHz)
+
+-- time-driven re-randomization: 600ms period, 6s phases --
+[base] t=1s calls=21840000
+[base] t=2s calls=43682000
+[base] t=3s calls=65524000
+[base] t=4s calls=87364000
+E (5248) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (5248) task_wdt:  - IDLE (CPU 0)
+E (5248) task_wdt: Tasks currently running:
+E (5248) task_wdt: CPU 0: main
+E (5248) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4ff217a8  RA      : 0x4ff21792  SP      : 0x4ff32280  GP      : 0x4ff2e700  
+TP      : 0x4ff32490  T0      : 0x4ff2e000  T1      : 0x06673c88  T2      : 0x00000000  
+S0/FP   : 0x00000000  S1      : 0x005049e4  A0      : 0x00008ca4  A1      : 0x00000000  
+A2      : 0x00000001  A3      : 0x00000000  A4      : 0x04cd1b25  A5      : 0x00000000  
+A6      : 0xa0000000  A7      : 0x0000000a  S2      : 0x00000000  S3      : 0x00000000  
+S4      : 0x000d2664  S5      : 0x00000000  S6      : 0x005f8c21  S7      : 0x4ff21900  
+S8      : 0x4ff21a00  S9      : 0x053511a0  S10     : 0x00309968  S11     : 0x40022d54  
+T3      : 0x7d346770  T4      : 0x7d34f414  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00221888  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[base] t=5s calls=106288000
+[base] t=6s calls=128136000
+baseline done: 128136000 calls in 6.00s
+[rr] t=1s calls=21674000
+[rr] t=2s calls=43346000
+[rr] t=3s calls=65018000
+E (10248) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (10248) task_wdt:  - IDLE (CPU 0)
+E (10248) task_wdt: Tasks currently running:
+E (10248) task_wdt: CPU 0: main
+E (10248) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4ff217a8  RA      : 0x4ff21792  SP      : 0x4ff32280  GP      : 0x4ff2e700  
+TP      : 0x4ff32490  T0      : 0x4ff2e000  T1      : 0x0cb34c08  T2      : 0x00000000  
+S0/FP   : 0x00000000  S1      : 0x009c9662  A0      : 0x00008cac  A1      : 0x00000000  
+A2      : 0x00000001  A3      : 0x00000000  A4      : 0x0991d09f  A5      : 0x00000000  
+A6      : 0x08000000  A7      : 0x4fc11284  S2      : 0x00000000  S3      : 0x00000000  
+S4      : 0x009fa3a2  S5      : 0x00000001  S6      : 0x00bb1ae1  S7      : 0x4ff21900  
+S8      : 0x4ff21a00  S9      : 0x00000560  S10     : 0x07d3cca8  S11     : 0x40022d80  
+T3      : 0xf46a205c  T4      : 0xf46aad08  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00221888  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[rr] t=4s calls=84622000
+[rr] t=5s calls=106294000
+[rr] t=6s calls=127966000
+baseline : 128136000 calls in 6.00s = 21355459 calls/s
+with RR  : 127966000 calls in 6.00s = 21327130 calls/s (-0.13% delta)
+moves    : 10, avg 3.57 us, max 4.97 us, total 35.70 us
+move cost: 0.0006% of wall time (35.70 us over 6.00s)
+verify: seed wiped, 1000 calls cnt+=1000 (entry update visible: OK)
+
+cnt total: 259288000
+==== BENCH DONE ====
