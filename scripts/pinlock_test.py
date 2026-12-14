@@ -36,19 +36,35 @@ def main():
 
     summaries = []
     buf = b""
+    banner_seen = False
     while True:
         line = ser.readline()
         if not line:
             print("no more data"); break
         buf += line
+        if b"ESP-ROM:" in line:
+            banner_seen = True          # fresh boot confirmed
         if b"done" in line:
             break
         if b"ready" in line:
+            if not banner_seen:
+                print("!! ready WITHOUT ROM banner - stale output from an "
+                      "old boot, NOT a fresh reset")
             sys.stdout.write(line.decode(errors="replace"))
             sys.stdout.flush()
             ok, err = feed_session(ser)
             if not ok:
-                print(f"\nfeed failed: {err}"); break
+                print(f"\nfeed failed: {err}")
+                # keep draining: panic dump + whatever comes next
+                ser.timeout = 2
+                tail = b""
+                while True:
+                    d = ser.readline()
+                    if not d:
+                        break
+                    tail += d
+                print(tail.decode(errors="replace").replace("\r", ""))
+                break
 
     print("---- summaries ----")
     for seg in buf.split(b"\n"):

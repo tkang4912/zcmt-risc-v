@@ -1,0 +1,10 @@
+[PL-B1] ready, sending 1000 PINs
+[PL-B2@600ms] ready, sending 1000 PINs
+[PL-B2@100ms] ready, sending 1000 PINs
+[PL-B2@50ms] ready, sending 1000 PINs
+---- summaries ----
+[PL-B1] pins=1000 ok=100 no=800 lock=100 wall_ms=13218.767 cpu_ms=13202.812
+[PL-B2@600ms] pins=1000 ok=100 no=800 lock=100 wall_ms=13286.845 cpu_ms=13270.505 rounds=23 avg=15us max=36us
+[PL-B2@100ms] pins=1000 ok=100 no=800 lock=100 wall_ms=13193.397 cpu_ms=13175.279 rounds=130 avg=14us max=14us
+[PL-B2@50ms] pins=1000 ok=100 no=800 lock=100 wall_ms=13195.124 cpu_ms=13175.361 rounds=226 avg=14us max=15us
+[PINLOCK] done

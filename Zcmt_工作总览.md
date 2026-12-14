@@ -84,7 +84,7 @@ HARM/μRAI 式智能锁：串口收 4 位 PIN，SHA-256 校验（公版实现，
 | B2@50ms | 13195.1 | **-0.23%** | 226 轮，avg 14µs max 17µs |
 
 要点：真实应用场景下重随机化开销 **≈0**（600ms 档 +0.46%，50ms 档反而 -0.23%）；1000 PIN 校验全对（重定位下功能正确）。口径注意：HARM PinLock 是**全固件**随机化（12,584 函数/1,016 调用点），我们只重排热路径（15 槽）——覆盖面不同，论文如实写；全固件版可行（管线自动），留作扩展。
-遗留：烧录后**首次开机**偶发崩溃（MEPC 0x4000d13e = sha256_transform 原始体内，2/2 次首发崩，之后 RTS 复位 5/5 干净）——疑 esptool 复位与 uart_driver_install(UART0) 竞态，MCAUSE 未捕获，待查（待办 8）。
+遗留：首发偶发崩溃——**已修复**：jvt_init 缺表区 cache 同步（详见待办 8）；修复后首发+10 轮压力全干净。
 
 ### 与 HARM 对比（原文 Table 3/4，NXP LPC55S69 M33@150MHz）
 | | HARM | 我们 |
@@ -149,7 +149,7 @@ HARM/μRAI 式智能锁：串口收 4 位 PIN，SHA-256 校验（公版实现，
 6. Guru Meditation 转储定位（MCAUSE=0xdeadc0de，每遍同位置出现，不影响结果）。
 7. mini bench 五项测试的 cache 同步描述补注记（最小同步认知修正，见坑 11）。
 8. ~~双核版~~ **已完成**（2026-12-14：方案 A IPI 停等 + GRACE-WIPE，见第二节双核小节）；能耗评估（HARM 用电流采样，BEEBS/CoreMark/PinLock）仍待做。
-8. **PinLock 首发崩溃待查**：烧录后首次开机 B1 内 sha256_transform（原始体）MEPC=0x4000d13e 异常，之后全干净；疑 esptool 复位 vs uart_driver_install(UART0) 竞态。复现：重新 build flash 后立刻跑 scripts/pinlock_test.py。
+8. ~~PinLock 首发崩溃~~ **已修复加固（2026-12-14 晚）**：根因锁定为 jvt_init() 写 jvt 表后未做 cache 同步（BEEBS/双核版坑 9 配方漏套用）——表项写进 D-cache 就直接 csrw，若 cm.jalt 取表项不走同一 cache 视图，冷启动首跳会拿到垃圾目标。修复：jvt_init 增加表区 C2M + M2C|TYPE_INST 同步后再 fence.i/CSR（pinlock 与 beebs 生成器同步修）。另查明 -march 无 zcmt（全固件只有手工补丁的 32 个调用点用 cm.jalt），排除 switch 表假说。修复后首发全会话 + 10 轮 RTS 压力全干净，数据与修复前 ±0.3ms 一致。观测加固：主机脚本现在校验 ESP-ROM 横幅，可区分真崩溃与陈旧输出（原始 2 次崩溃缺异常类型数据，也可能是复位未生效的陈旧输出）。
 9. 256 项表外函数处理 / 32 槽 cm.jt 返回桩聚类复用（返回跳板复用 jvt 表方案：call 点重写 ra←返回桩地址，ret→cm.jt 槽→真实返回点，零新增硬件；32 槽够不够=原型第一验证项）。
 
 ## 七、环境与命令
