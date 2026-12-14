@@ -52,11 +52,30 @@
 
 B2 比 B1 快的原因：SRAM 执行略快于 flash XIP（与 HARM 在 LPC55 上观察到的 SRAM 红利同机制）。
 
+### BEEBS 6 程序（G:\esp\beebs_p4，2026-12-14 完测，3 遍取中位，rdcycle 计时，重排引擎=逐函数 memcpy+msync+C2M/M2C+CSR 重写）
+
+工程：`wrap_*.c` 按前缀重命名 6 程序符号 → 统一 harness（warmup 采 golden → 定时循环 → verify）；`zpatch_beebs.py` 自动扫 obj、排除内联/auipc/静态函数、替换 call→cm.jalt、生成 jvt_gen.c（42 槽，簇 29 函数 29120B，bufA/B 双缓冲 58KB）。主组件 `-mcmodel=medlow`（medlow 下符号引用全 lui+addi 绝对寻址，函数体搬移安全）。
+
+| 程序 | B0 (ms) | B1 (ms) | B2@600ms | B2@100ms | B2@50ms |
+|---|---|---|---|---|---|
+| bs | 2669.9 | 3283.3 | 3460.5 | 3432.3 | **3326.7** |
+| crc32 | 1701.4 | 1776.1 | **1680.9** | **1681.0** | 1776.5 |
+| stringsearch1 | 1740.0 | 1609.3 | **1609.2** | 1706.3 | 1611.5 |
+| whetstone | 2036.0 | 2032.4 | 2127.8 | **2032.9** | 2128.6 |
+| rijndael | 3497.4 | 3382.3 | 3478.4 | 3480.1 | **3386.9** |
+| picojpeg | 1835.1 | 1932.4 | **1837.9** | **1838.6** | 1935.3 |
+
+要点：
+- **重排事务本身极便宜**：单轮 9~150µs（max 407µs），50ms 档占墙钟 <0.3%。三遍逐位可复现（±1ms）。
+- **B2 vs B0 总开销 0.92~1.30×**：最差 bs 1.25~1.30×（5.2M 次/秒 jalt 调用，交替目标搅动 BTB）；picojpeg 1.00~1.06×（HARM 同程序 2.07×）；rijndael 0.97~1.00×。全部优于 HARM 同程序。
+- B1 vs B0（静态 jvt 化，不重排）：bs +23%，crc32/pj +4~5%，ss1 -7.5%、rij -3.3%（负值=cm.jalt 化后代码布局/I-cache 集合冲突改善，非调度噪声——三遍 ±1ms 复现）。
+- bs B1 +23% 是纯 jalt 派发税：16.7M 次调用 × ~14 周期。zcmt_bench 密集调用 -0.06% 的场景是同槽连发（BTB 命中满血）；真实程序散布调用点后税显形。
+
 ### 与 HARM 对比（原文 Table 3/4，NXP LPC55S69 M33@150MHz）
 | | HARM | 我们 |
 |---|---|---|
-| BEEBS 19 程序平均 | **+25%~28%**（周期 200/100/50ms） | 未测（待办①） |
-| 最坏（nettle-aes/picojpeg，密集调用） | **2.03~2.09×** | -0.14%（密集调用+600ms 重排） |
+| BEEBS 19 程序平均 | **+25%~28%**（周期 200/100/50ms） | 6 程序实测：bs 1.25~1.30×，其余 0.92~1.06× |
+| 最坏（nettle-aes/picojpeg，密集调用） | **2.03~2.09×** | picojpeg **1.00~1.06×**（BEEBS 版）；CoreMark 密集调用 -0.14% |
 | CoreMark vs 纯 SRAM | -12.4%（374.7 vs 428.0） | +0.33%（B1 vs B0） |
 | 重排动作附加开销 | ≥200ms 时 ≤5.8%；50ms 时 Iperf -19% | 20µs/轮，0.0006% |
 | 单次重排 | ~18ms 级（调用调整占大头，直接调用占 78% 总开销） | 3.6~20µs |
@@ -84,6 +103,9 @@ B2 比 B1 快的原因：SRAM 执行略快于 flash XIP（与 HARM 在 LPC55 上
 16. **esp_ipc_call 挂死第二根因**：CONFIG_ESP_IPC_USES_CALLERS_PRIORITY=y 时 IPC 回调以调用者优先级执行，被更高优先级任务永久压住 → 必须关。IPC 任务栈默认 1024B 装不下 park_fn 的 msync/printf，需 CONFIG_ESP_IPC_TASK_STACK_SIZE=4096。
 17. **P4 远端核取指路径陈旧表项不可清**（见 GRACE-WIPE）：M2C I+D 失效 + fence.i + CSR 重写只对本核有效，另一核 I-fetch 路径的旧表项无 ISA 层清除手段，只能宽限覆写。
 18. HP_WDT 复位（rst:0x7）：park_fn 用瞬时翻转标志握手会漏拍；改为消费者清除协议（mover 置 1，park_fn 消费后清 0）。
+19. **esp_cache_msync 对齐要求是 64B 不是 32B**（P4 cache line=0x40）：起始地址和长度都必须 64 对齐，否则调用被拒绝，且**报错路径走 ESP_LOG→UART 打印，一次几毫秒**——症状是"单轮重排恒定 12ms"，实际缓存同步根本没执行。日志里 `E (xxx) cache: ... not aligned with cache line size (0x40)B` 即此坑。
+20. **-O2 会把内层函数内联/尾调用化，call 没了就没法补丁**：热点函数加 `__attribute__((noinline))`；尾调用（`return f()`）用 volatile 中转变量强制普通调用；纯函数+常量实参会被常量传播整删调用点（noinline 也拦不住，只能接受）。static/inline 函数跨编译单元不可链接，进簇必须去 static。
+21. **重排必须逐函数 msync 合并为整窗一次**：29KB×14 次 msync 慢；且 medlow 模式是函数体可搬移的前提（medany 的 auipc PC 相对寻址搬移即坏）。jvt 预测器每核一份：BEEBS/真实程序要先 `csrw 0x7c1, mhcr|0x1030`（RS|BFE|BTB，zcmt_bench 验证值），否则散布调用点每次 cm.jalt 罚 ~14 周期（bs 实测 +23%）。
 
 ## 四、安全架构共识（已讨论定稿，实验未做）
 
@@ -103,7 +125,7 @@ B2 比 B1 快的原因：SRAM 执行略快于 flash XIP（与 HARM 在 LPC55 上
 
 ## 六、待办清单（按优先级）
 
-1. **BEEBS 6 程序**走 zpatch 同管线（nettle-aes、picojpeg 优先=HARM 最痛处，加 whetstone/crc32/stringsearch/bsearch）；源码已克隆 G:\esp\bench_src\beebs。
+1. ~~BEEBS 6 程序~~ **已完成**（2026-12-14：6 程序三相位实测，见第二节 BEEBS 小节；坑 19-21）。遗留：whetstone/crc32/pj 的 B2 与 B1 存在 ±5% 系统性涨落（三遍 ±1ms 确定性复现，疑似 bufA/B 布局与 I-cache 集合冲突，机理未查清）；bs 的 jalt 派发税 14 周期/次可在论文中与 zcmt_bench 密集场景对照讨论。
 2. **同板 veneer 对照**（HARM 式软件插桩版 vs 表驱动版，P4 上跑）——反驳"架构移植"的铁证。
 3. **攻击实验**：植入 ROP gadget/泄漏漏洞，实测重排前后攻击窗口（对标 HARM ~600ms）。
 4. **SRAM 红利核实**：紧循环量得 cm.jalt 13 vs 15 周期，但端到端 600ms 相位未兑现（实测 -0.13% 而非理论 +11%）——需设计实验分辨"真实收益"还是"紧循环测量假象"。查实是额外卖点，查不实就不写。
@@ -122,7 +144,17 @@ python main/zpatch.py        # 在工程目录下，补丁管线
 # 再跑一次 idf.py build      # jvt_gen.c/重定位表进固件
 ```
 
-### zcmt_bench_dc 构建（WorkBuddy 工具沙箱禁 cmd.exe，用 PowerShell 原生环境变量，pyenv 的 python 会抢 PATH 必须用 IDF 自带 python）
+### beebs_p4 构建三部曲（管线=build#1 → zpatch_beebs.py → build#2）
+```
+# build#1：CMakeLists 里 BEEBS_WITH_ZCMT 注释态（无 rr_beebs/jvt_gen 也可先建）
+idf.py build                # 生成未补丁 obj
+python main/zpatch_beebs.py # 扫 obj→改 .s→call 换 cm.jalt→回写 obj→生成 jvt_gen.c
+# build#2：把 define 改为 set_source_files_properties(app_main.c ...)（只给 app_main，
+#   整组件加 define 会触发全量重编译冲掉补丁），再 idf.py build
+```
+注意：改了 beebs 源码（noinline/volatile/去 static）必须从头走 build#1 重测 B0。
+
+### zcmt_bench_dc / beebs_p4 构建（WorkBuddy 工具沙箱禁 cmd.exe，用 PowerShell 原生环境变量，pyenv 的 python 会抢 PATH 必须用 IDF 自带 python）
 ```
 $env:IDF_PATH="G:\esp\esp-idf"; $env:IDF_TOOLS_PATH="G:\esp\idf_tools"
 $env:PATH="G:\esp\idf_tools\tools\riscv32-esp-elf\esp-14.4.0_20261030\riscv32-esp-elf\bin;G:\esp\idf_tools\tools\cmake\3.30.2\bin;G:\esp\idf_tools\tools\ninja\1.12.1;C:\Windows\System32;$env:PATH"
@@ -154,6 +186,9 @@ UNICORE=y、CONFIG_ESP_INT_WDT=n、TASK_WDT=n（coremark_p4 另有 TASK 栈 8192
 - `logs\bench_predon.txt` — 预测器分项使能实验串口存档
 - `logs\bench_dense_600ms.txt` — 密集调用 600ms 重排复测串口存档（6 遍）
 - `logs\dc_50ms_run1.txt` / `dc_50ms_run2.txt` — 双核 50ms 压力档存档（两次复测）
+- `logs\beebs_b0_final4.txt` — B0 最终基线（medlow+noinline 源码）
+- `logs\beebs_b12_run3/4/5.txt` — B1/B2 三相位正式数据（3 遍，±1ms 复现）
+- `logs\beebs_rr_diag2.txt` — 坑 19 定位存档（msync 64B 对齐报错→UART 日志耗时）
 - `scripts\capture_serial.py` — 串口抓取脚本（150s，RTS 复位）
 - `scripts\capture_bench.py` — 参数化串口抓取（秒数可调，双核 bench 用）
 - `memory_ref\` — 原始工作日志摘录（12-08/11/13 中 Zcmt 相关段落）

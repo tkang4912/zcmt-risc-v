@@ -1,0 +1,814 @@
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1580
+load:0x4ffac2c0,len:0x1004
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (25) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (26) boot: compile time Dec 14 2026 20:46:45
+W (26) boot: Unicore bootloader
+I (27) boot: chip revision: v3.2
+I (29) boot.esp32p4: SPI Speed      : 80MHz
+I (33) boot.esp32p4: SPI Mode       : DIO
+I (36) boot.esp32p4: SPI Flash Size : 2MB
+I (40) boot: Partition Table:
+I (43) boot: ## Label            Usage          Type ST Offset   Length
+I (49) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (56) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (62) boot:  2 factory          factory app      00 00 00010000 00100000
+I (70) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=08f64h ( 36708) map
+I (83) esp_image: segment 1: paddr=00018f8c vaddr=30100000 size=001d4h (   468) load
+I (85) esp_image: segment 2: paddr=00019168 vaddr=301001e0 size=00044h (    68) load
+I (92) esp_image: segment 3: paddr=000191b4 vaddr=4ff20000 size=06e64h ( 28260) load
+I (105) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=18724h (100132) map
+I (122) esp_image: segment 5: paddr=0003874c vaddr=4ff26e64 size=05c7ch ( 23676) load
+I (128) esp_image: segment 6: paddr=0003e3d0 vaddr=4ff2cb00 size=01ac4h (  6852) load
+I (133) boot: Loaded app from partition at offset 0x10000
+I (144) cpu_start: Unicore app
+I (144) cpu_start: Single core mode
+I (154) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (154) cpu_start: Pro cpu start user code
+I (155) cpu_start: cpu freq: 400000000 Hz
+I (156) app_init: Application information:
+I (160) app_init: Project name:     beebs_p4
+I (164) app_init: App version:      1
+I (168) app_init: Compile time:     Dec 14 2026 20:45:24
+I (173) app_init: ELF file SHA256:  f6b40ae64...
+I (177) app_init: ESP-IDF:          a45de8cc
+I (181) efuse_init: Min chip rev:     v3.1
+I (185) efuse_init: Max chip rev:     v3.99 
+I (189) efuse_init: Chip rev:         v3.2
+I (193) heap_init: Initializing. RAM available for dynamic allocation:
+I (199) heap_init: At 4FF3F8A0 len 0007B720 (493 KiB): RETENT_RAM
+I (205) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (210) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (215) heap_init: At 30100224 len 00001DDC (7 KiB): SPM
+I (221) spi_flash: detected chip: gd
+I (224) spi_flash: flash io: dio
+W (227) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (245) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (252) main_task: Started on CPU0
+I (252) main_task: Calling app_main()
+
+==== BEEBS on ESP32-P4, B1/B2 (Zcmt call sites + rr) ====
+[B1] bs             rep=16777216 cyc=1289768819   time_ms=  3224.422 result=0 bad=0 verify=GOLD-OK
+[rr.sync] a=4ff3d440 n=896 c2m=529 m2c_i=1056
+[rr] copy=6169 msync=6335 tbl=458081 fence.i=893 csr=9 total=471490 cyc
+[rr.sync] a=4ff2f0c0 n=64 c2m=475 m2c_i=1061
+[rr.sync] a=4ff3d440 n=896 c2m=506 m2c_i=1080
+[rr] copy=271 msync=60164 tbl=61154 fence.i=525 csr=9 total=122126 cyc
+[rr.sync] a=4ff36280 n=64 c2m=485 m2c_i=1095
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1086
+E (5252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (5252) task_wdt:  - IDLE (CPU 0)
+E (5252) task_wdt: Tasks currently running:
+E (5252) task_wdt: CPU 0: main
+E (5252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400067da  RA      : 0x400067c4  SP      : 0x4ff44410  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc0b14c  T1      : 0x4fbffbcc  T2      : 0x53e3fff7  
+S0/FP   : 0x40025a9c  S1      : 0x40025a9c  A0      : 0x00000000  A1      : 0x00000004  
+A2      : 0x00000004  A3      : 0x00000008  A4      : 0x4ff2ccd0  A5      : 0x000003ff  
+A6      : 0x4ff2ccb0  A7      : 0x0000000a  S2      : 0x0087bf41  S3      : 0x00000000  
+S4      : 0x4ff444ac  S5      : 0x533005df  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x97420037  T5      : 0x8a634314  T6      : 0x5a6300a6  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[rr.sync] a=4ff2f0c0 n=64 c2m=542 m2c_i=1146
+[rr.sync] a=4ff3d440 n=896 c2m=529 m2c_i=1099
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1110
+[rr.sync] a=4ff3d440 n=896 c2m=516 m2c_i=1080
+[rr.sync] a=4ff2f0c0 n=64 c2m=500 m2c_i=1098
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1076
+[B2@600ms] bs             cyc=1389246797   time_ms=  3473.117 result=0 bad=0 verify=GOLD-OK rounds=6 avg=1767us max=8202us
+[rr.sync] a=4ff3d440 n=896 c2m=529 m2c_i=1056
+[rr] copy=292 msync=1809 tbl=1290513 fence.i=525 csr=9 total=1293151 cyc
+[rr.sync] a=4ff2f0c0 n=64 c2m=477 m2c_i=1071
+[rr.sync] a=4ff3d440 n=896 c2m=508 m2c_i=1080
+[rr] copy=261 msync=60120 tbl=60972 fence.i=525 csr=9 total=121890 cyc
+[rr.sync] a=4ff36280 n=64 c2m=480 m2c_i=1082
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1086
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=498 m2c_i=1078
+E (10252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (10252) task_wdt:  - IDLE (CPU 0)
+E (10252) task_wdt: Tasks currently running:
+E (10252) task_wdt: CPU 0: main
+E (10252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40006ab2  RA      : 0x40006ad4  SP      : 0x4ff44400  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc0b14c  T1      : 0x4fbffbcc  T2      : 0x53e3fff7  
+S0/FP   : 0x40025a9c  S1      : 0x40025a9c  A0      : 0x00000008  A1      : 0x00000004  
+A2      : 0x00000006  A3      : 0x00000009  A4      : 0x4ff2ccd8  A5      : 0x00000005  
+A6      : 0x4ff2ccb0  A7      : 0x0000000a  S2      : 0x00fb709a  S3      : 0x00000000  
+S4      : 0x4ff444ac  S5      : 0xa600c975  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x97420037  T5      : 0x8a634314  T6      : 0x5a6300a6  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[rr.sync] a=4ff2f0c0 n=64 c2m=520 m2c_i=1160
+[rr.sync] a=4ff3d440 n=896 c2m=524 m2c_i=1092
+[B2@100ms] bs             cyc=1381985409   time_ms=  3454.964 result=0 bad=0 verify=GOLD-OK rounds=34 avg=619us max=8069us
+[rr.sync] a=4ff3d440 n=896 c2m=529 m2c_i=1056
+[rr] copy=292 msync=1809 tbl=1290443 fence.i=525 csr=9 total=1293081 cyc
+[rr.sync] a=4ff2f0c0 n=64 c2m=477 m2c_i=1071
+[rr.sync] a=4ff3d440 n=896 c2m=520 m2c_i=1080
+[rr] copy=265 msync=59972 tbl=61054 fence.i=525 csr=9 total=121828 cyc
+[rr.sync] a=4ff36280 n=64 c2m=480 m2c_i=1082
+[rr.sync] a=4ff3d440 n=896 c2m=524 m2c_i=1086
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=497 m2c_i=1079
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1090
+[rr.sync] a=4ff2f0c0 n=64 c2m=482 m2c_i=1064
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff36280 n=64 c2m=492 m2c_i=1076
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[rr.sync] a=4ff2f0c0 n=64 c2m=472 m2c_i=1052
+[rr.sync] a=4ff3d440 n=896 c2m=510 m2c_i=1078
+[B2@50ms] bs             cyc=1343914588   time_ms=  3359.786 result=0 bad=0 verify=GOLD-OK rounds=68 avg=348us max=3232us
+E (15252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (15252) task_wdt:  - IDLE (CPU 0)
+E (15252) task_wdt: Tasks currently running:
+E (15252) task_wdt: CPU 0: main
+E (15252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40006b0c  RA      : 0x40006afc  SP      : 0x4ff443e0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc0b580  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x00a1de79  S1      : 0x00000390  A0      : 0x512b300f  A1      : 0x00000200  
+A2      : 0x4ffbb3cc  A3      : 0x1e5e107e  A4      : 0x1e5e107d  A5      : 0x53b39330  
+A6      : 0xa0000000  A7      : 0x0000000a  S2      : 0x40025cc0  S3      : 0x00000001  
+S4      : 0x4ff444ac  S5      : 0x48814099  S6      : 0x0237a740  S7      : 0x00000000  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B1] crc32          rep=8192     cyc=710418245    time_ms=  1776.046 result=37201728 bad=0 verify=PASS
+E (15552) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (15562) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff3d440 n=896 c2m=626 m2c_i=1182
+[rr] copy=323 msync=6940712 tbl=1666499 fence.i=525 csr=9 total=8608071 cyc
+E (16152) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (16152) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164294 m2c_i=4646610
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+[rr] copy=330 msync=6651002 tbl=1666432 fence.i=525 csr=9 total=8318301 cyc
+E (16762) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (16762) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164277 m2c_i=4646639
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1142
+[B2@600ms] crc32          cyc=702996780    time_ms=  1757.492 result=37201728 bad=0 verify=PASS rounds=3 avg=21037us max=21520us
+E (17312) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17322) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff3d440 n=896 c2m=621 m2c_i=1183
+[rr] copy=304 msync=7814033 tbl=1666493 fence.i=525 csr=9 total=9481367 cyc
+E (17412) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17412) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164247 m2c_i=4646639
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1142
+[rr] copy=351 msync=6650972 tbl=1666420 fence.i=525 csr=9 total=8318280 cyc
+E (17522) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17522) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164505 m2c_i=4646399
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1142
+E (17622) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17622) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164206 m2c_i=4646674
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (17722) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17722) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164474 m2c_i=4646438
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (17822) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17822) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164054 m2c_i=4646842
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (17932) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17932) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164172 m2c_i=4646718
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (18032) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18032) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164538 m2c_i=4646378
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (18132) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18132) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164486 m2c_i=4646414
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (18242) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18242) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164528 m2c_i=4646350
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (18342) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18342) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164228 m2c_i=4646658
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (18442) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18442) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164460 m2c_i=4646418
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (18542) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18542) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164210 m2c_i=4646690
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (18652) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18652) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164336 m2c_i=4646550
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (18752) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18752) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164288 m2c_i=4646610
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (18852) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18852) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164340 m2c_i=4646506
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (18962) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18962) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164024 m2c_i=4646886
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (19062) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19062) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164308 m2c_i=4646602
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (19162) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19162) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164056 m2c_i=4646870
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (19262) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19262) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164352 m2c_i=4646514
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (19372) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19372) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164122 m2c_i=4646750
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+[B2@100ms] crc32          cyc=853611414    time_ms=  2134.029 result=37201728 bad=0 verify=PASS rounds=21 avg=20934us max=23703us
+E (19442) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19452) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff3d440 n=896 c2m=615 m2c_i=1183
+[rr] copy=320 msync=7852585 tbl=1666481 fence.i=525 csr=9 total=9519923 cyc
+E (19492) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19492) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164093 m2c_i=4646751
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1142
+[rr] copy=339 msync=6650984 tbl=1666390 fence.i=525 csr=9 total=8318250 cyc
+E (19542) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19552) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=165205 m2c_i=4645703
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1142
+E (19602) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19602) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164237 m2c_i=4646615
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1142
+E (19652) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19652) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164269 m2c_i=4646635
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (19702) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19702) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164265 m2c_i=4646595
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (19752) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19752) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164467 m2c_i=4646431
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (19802) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19802) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164325 m2c_i=4646559
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (19852) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19852) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164139 m2c_i=4646763
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (19902) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19902) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164305 m2c_i=4646635
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (19952) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19952) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164353 m2c_i=4646571
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20002) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20002) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164179 m2c_i=4646683
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20052) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20052) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164257 m2c_i=4646695
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20102) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20102) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164441 m2c_i=4646467
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (20152) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20152) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164337 m2c_i=4646563
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20202) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20202) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164389 m2c_i=4646459
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (20252) task_wdt:  - IDLE (CPU 0)
+E (20252) task_wdt: Tasks currently running:
+E (20252) task_wdt: CPU 0: main
+E (20252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4fc1b1f8  RA      : 0x4fc1b198  SP      : 0x4ff443d0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc0b580  T1      : 0x4fbffbcc  T2      : 0x00a447b3  
+S0/FP   : 0x4ff445d4  S1      : 0x0000012c  A0      : 0x4ff445d4  A1      : 0x00000000  
+A2      : 0x4ffbb3cc  A3      : 0x4c957f2d  A4      : 0x142e9b4c  A5      : 0x4c958000  
+A6      : 0x01312d00  A7      : 0x0000000a  S2      : 0x40025cc0  S3      : 0x00000001  
+S4      : 0x4ff444ac  S5      : 0xcfac6054  S6      : 0x0237a740  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x0493cc09  T5      : 0x547d4000  T6      : 0x0fbfa097  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (20342) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20362) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=4051247 m2c_i=4652346
+[rr.sync] a=4ff3d440 n=896 c2m=534 m2c_i=1150
+E (20402) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20402) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164405 m2c_i=4646519
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1142
+E (20452) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20452) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164257 m2c_i=4646627
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20502) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20502) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164229 m2c_i=4646655
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20552) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20552) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164033 m2c_i=4646867
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20602) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20602) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164111 m2c_i=4646771
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20652) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20652) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164221 m2c_i=4646707
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20702) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20702) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164269 m2c_i=4646599
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20752) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20752) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164459 m2c_i=4646439
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20802) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20802) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164407 m2c_i=4646471
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20852) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20852) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164119 m2c_i=4646795
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (20902) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20902) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164305 m2c_i=4646603
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (20952) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20952) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164181 m2c_i=4646727
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21002) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21002) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164281 m2c_i=4646619
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21052) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21052) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164229 m2c_i=4646695
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21102) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21102) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164189 m2c_i=4646707
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21152) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21152) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164215 m2c_i=4646679
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21202) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21202) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164333 m2c_i=4646563
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21252) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21252) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164397 m2c_i=4646519
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21302) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21302) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164211 m2c_i=4646695
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21352) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21352) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164455 m2c_i=4646467
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21402) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21402) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164341 m2c_i=4646555
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21452) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21452) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164165 m2c_i=4646775
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21482) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21482) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=3337271 m2c_i=4652325
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21532) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21532) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164357 m2c_i=4646551
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21582) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21582) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164145 m2c_i=4646739
+[rr.sync] a=4ff3d440 n=896 c2m=522 m2c_i=1130
+E (21632) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21632) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164141 m2c_i=4646755
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21682) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21682) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164309 m2c_i=4646603
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21732) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21732) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164139 m2c_i=4646783
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21782) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21782) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164297 m2c_i=4646619
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21832) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21832) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164327 m2c_i=4646591
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21882) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21882) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164451 m2c_i=4646467
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21932) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21932) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164125 m2c_i=4646799
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (21982) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21982) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164483 m2c_i=4646447
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (22032) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (22032) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164359 m2c_i=4646563
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (22082) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (22082) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164297 m2c_i=4646567
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (22132) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (22132) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164213 m2c_i=4646687
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (22182) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (22182) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164379 m2c_i=4646515
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (22232) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (22232) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164379 m2c_i=4646527
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (22282) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (22282) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164245 m2c_i=4646659
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (22332) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (22332) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164425 m2c_i=4646495
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (22382) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (22382) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff2f100 n=96 c2m=164227 m2c_i=4646667
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+E (22432) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (22432) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr.sync] a=4ff362c0 n=96 c2m=164275 m2c_i=4646659
+[rr.sync] a=4ff3d440 n=896 c2m=512 m2c_i=1130
+[B2@50ms] crc32          cyc=1215046738   time_ms=  3037.617 result=37201728 bad=0 verify=PASS rounds=59 avg=21149us max=30614us
+[B1] stringsearch1  rep=131072   cyc=641217453    time_ms=  1603.044 result=36 bad=0 verify=PASS
+[rr.sync] a=4ff3d440 n=896 c2m=492 m2c_i=1050
+[rr] copy=3595 msync=1934 tbl=61909 fence.i=525 csr=9 total=67975 cyc
+[rr.sync] a=4ff36340 n=1088 c2m=581 m2c_i=1135
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr] copy=1970 msync=62998 tbl=61028 fence.i=525 csr=9 total=126533 cyc
+E (25252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (25252) task_wdt:  - IDLE (CPU 0)
+E (25252) task_wdt: Tasks currently running:
+E (25252) task_wdt: CPU 0: main
+E (25252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4000ddfe  RA      : 0x4000dda2  SP      : 0x4ff43bd0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4ff3f000  T1      : 0x4ff3e0a6  T2      : 0x53634294  
+S0/FP   : 0x00000003  S1      : 0x4ff2cb24  A0      : 0x4ff3e5ac  A1      : 0x4ff3e6ac  
+A2      : 0x00000001  A3      : 0x4ff3eeb0  A4      : 0x00000063  A5      : 0x4ff3ee84  
+A6      : 0x00000002  A7      : 0x4ff3eab0  S2      : 0x4ff3e5a8  S3      : 0x4ff3e000  
+S4      : 0x4ff444ac  S5      : 0x3e55d9b2  S6      : 0x00000024  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x4ff2cd8e  T4      : 0x4ff3e0a4  T5      : 0xfffffffe  T6      : 0x00000066  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[rr.sync] a=4ff2f180 n=1088 c2m=668 m2c_i=1214
+[rr.sync] a=4ff3d440 n=896 c2m=518 m2c_i=1088
+[B2@600ms] stringsearch1  cyc=684169202    time_ms=  1710.423 result=36 bad=0 verify=PASS rounds=3 avg=2232us max=6210us
+[rr.sync] a=4ff3d440 n=896 c2m=492 m2c_i=1050
+[rr] copy=2015 msync=1926 tbl=61965 fence.i=525 csr=9 total=66443 cyc
+[rr.sync] a=4ff2f180 n=1088 c2m=613 m2c_i=1113
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr] copy=1948 msync=62849 tbl=60964 fence.i=525 csr=9 total=126298 cyc
+[rr.sync] a=4ff36340 n=1088 c2m=585 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=601 m2c_i=1113
+[rr.sync] a=4ff3d440 n=896 c2m=480 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=585 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=480 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=597 m2c_i=1113
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=585 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=597 m2c_i=1113
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=585 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=597 m2c_i=1113
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=585 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=597 m2c_i=1113
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=585 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=597 m2c_i=1113
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=589 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=597 m2c_i=1113
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=585 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=482 m2c_i=1070
+[B2@100ms] stringsearch1  cyc=646345115    time_ms=  1615.863 result=36 bad=0 verify=PASS rounds=17 avg=307us max=317us
+[rr.sync] a=4ff3d440 n=896 c2m=494 m2c_i=1046
+[rr] copy=1961 msync=1919 tbl=62115 fence.i=525 csr=9 total=66532 cyc
+[rr.sync] a=4ff36340 n=1088 c2m=589 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1074
+[rr] copy=1965 msync=62882 tbl=61070 fence.i=525 csr=9 total=126454 cyc
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=2235
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=468 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff2f180 n=1088 c2m=605 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=470 m2c_i=1070
+[rr.sync] a=4ff36340 n=1088 c2m=577 m2c_i=1123
+[rr.sync] a=4ff3d440 n=896 c2m=468 m2c_i=1070
+[B2@50ms] stringsearch1  cyc=645859137    time_ms=  1614.648 result=36 bad=0 verify=PASS rounds=32 avg=312us max=319us

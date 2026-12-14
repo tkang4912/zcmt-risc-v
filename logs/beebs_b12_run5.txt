@@ -1,0 +1,269 @@
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1580
+load:0x4ffac2c0,len:0x1004
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (25) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (26) boot: compile time Dec 14 2026 20:46:45
+W (26) boot: Unicore bootloader
+I (27) boot: chip revision: v3.2
+I (29) boot.esp32p4: SPI Speed      : 80MHz
+I (33) boot.esp32p4: SPI Mode       : DIO
+I (36) boot.esp32p4: SPI Flash Size : 2MB
+I (40) boot: Partition Table:
+I (43) boot: ## Label            Usage          Type ST Offset   Length
+I (49) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (56) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (62) boot:  2 factory          factory app      00 00 00010000 00100000
+I (70) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=08ef4h ( 36596) map
+I (83) esp_image: segment 1: paddr=00018f1c vaddr=30100000 size=001d4h (   468) load
+I (85) esp_image: segment 2: paddr=000190f8 vaddr=301001e0 size=00044h (    68) load
+I (92) esp_image: segment 3: paddr=00019144 vaddr=4ff20000 size=06ed4h ( 28372) load
+I (104) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=1868ch ( 99980) map
+I (122) esp_image: segment 5: paddr=000386b4 vaddr=4ff26ed4 size=05c0ch ( 23564) load
+I (128) esp_image: segment 6: paddr=0003e2c8 vaddr=4ff2cb00 size=01ac4h (  6852) load
+I (133) boot: Loaded app from partition at offset 0x10000
+I (144) cpu_start: Unicore app
+I (144) cpu_start: Single core mode
+I (154) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (154) cpu_start: Pro cpu start user code
+I (155) cpu_start: cpu freq: 400000000 Hz
+I (156) app_init: Application information:
+I (160) app_init: Project name:     beebs_p4
+I (164) app_init: App version:      1
+I (168) app_init: Compile time:     Dec 14 2026 20:45:24
+I (173) app_init: ELF file SHA256:  7fc55e9ad...
+I (177) app_init: ESP-IDF:          a45de8cc
+I (181) efuse_init: Min chip rev:     v3.1
+I (185) efuse_init: Max chip rev:     v3.99 
+I (189) efuse_init: Chip rev:         v3.2
+I (193) heap_init: Initializing. RAM available for dynamic allocation:
+I (199) heap_init: At 4FF3F8A0 len 0007B720 (493 KiB): RETENT_RAM
+I (205) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (210) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (215) heap_init: At 30100224 len 00001DDC (7 KiB): SPM
+I (221) spi_flash: detected chip: gd
+I (224) spi_flash: flash io: dio
+W (226) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (245) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (252) main_task: Started on CPU0
+I (252) main_task: Calling app_main()
+
+==== BEEBS on ESP32-P4, B1/B2 (Zcmt call sites + rr) ====
+[B1] bs             rep=16777216 cyc=1327907572   time_ms=  3319.769 result=0 bad=0 verify=GOLD-OK
+E (5252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (5252) task_wdt:  - IDLE (CPU 0)
+E (5252) task_wdt: Tasks currently running:
+E (5252) task_wdt: CPU 0: main
+E (5252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40006abe  RA      : 0x40006ad4  SP      : 0x4ff44400  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x53e3fff7  
+S0/FP   : 0x40025a30  S1      : 0x40025a30  A0      : 0x00000008  A1      : 0x00000004  
+A2      : 0x00000004  A3      : 0x00000008  A4      : 0x4ff2ccd0  A5      : 0x00000004  
+A6      : 0x4ff2ccb0  A7      : 0x4fc11284  S2      : 0x00801b3d  S3      : 0x00000000  
+S4      : 0x4ff444ac  S5      : 0x5575ad2a  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x97138785  T4      : 0x97420037  T5      : 0x8a634314  T6      : 0x5a6300a6  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@600ms] bs             cyc=1381015797   time_ms=  3452.539 result=0 bad=0 verify=GOLD-OK rounds=6 avg=13us max=36us
+E (10252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (10252) task_wdt:  - IDLE (CPU 0)
+E (10252) task_wdt: Tasks currently running:
+E (10252) task_wdt: CPU 0: main
+E (10252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40006ac2  RA      : 0x40006ad4  SP      : 0x4ff44400  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x53e3fff7  
+S0/FP   : 0x40025a30  S1      : 0x40025a30  A0      : 0x00000008  A1      : 0x00000000  
+A2      : 0x00000006  A3      : 0x00000007  A4      : 0x4ff2ccc8  A5      : 0x00000003  
+A6      : 0x4ff2ccb0  A7      : 0x4fc11284  S2      : 0x00f7599a  S3      : 0x00000000  
+S4      : 0x4ff444ac  S5      : 0xa7c8e512  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x97138785  T4      : 0x97420037  T5      : 0x8a634314  T6      : 0x5a6300a6  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@100ms] bs             cyc=1370688152   time_ms=  3426.720 result=0 bad=0 verify=GOLD-OK rounds=35 avg=9us max=10us
+[B2@50ms] bs             cyc=1331829391   time_ms=  3329.573 result=0 bad=0 verify=GOLD-OK rounds=67 avg=9us max=10us
+E (15252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (15252) task_wdt:  - IDLE (CPU 0)
+E (15252) task_wdt: Tasks currently running:
+E (15252) task_wdt: CPU 0: main
+E (15252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4fc1b198  RA      : 0x4fc1b198  SP      : 0x4ff443d0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc0b580  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x77fb220c  S1      : 0x0000016a  A0      : 0x4ff445d4  A1      : 0x00000200  
+A2      : 0x4ffbb3cc  A3      : 0x47289b83  A4      : 0x47289b82  A5      : 0x4ff3f000  
+A6      : 0xa0000000  A7      : 0x0000000a  S2      : 0x40025c50  S3      : 0x00000001  
+S4      : 0x4ff444ac  S5      : 0x48e47ce8  S6      : 0x0237a740  S7      : 0x00000000  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B1] crc32          rep=8192     cyc=710417938    time_ms=  1776.045 result=37201728 bad=0 verify=PASS
+[B2@600ms] crc32          cyc=672364295    time_ms=  1680.911 result=37201728 bad=0 verify=PASS rounds=3 avg=9us max=10us
+[B2@100ms] crc32          cyc=672410698    time_ms=  1681.027 result=37201728 bad=0 verify=PASS rounds=17 avg=9us max=10us
+E (20252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (20252) task_wdt:  - IDLE (CPU 0)
+E (20252) task_wdt: Tasks currently running:
+E (20252) task_wdt: CPU 0: main
+E (20252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40006b00  RA      : 0x40006afc  SP      : 0x4ff443e0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc0b580  T1      : 0xfffffff0  T2      : 0x00a447b3  
+S0/FP   : 0x12735f74  S1      : 0x0000015e  A0      : 0x34cfb407  A1      : 0x00000000  
+A2      : 0x4ffbb3cc  A3      : 0x838c34ec  A4      : 0x838c34eb  A5      : 0x26bceb73  
+A6      : 0x01312d00  A7      : 0x4fc11284  S2      : 0x40025c50  S3      : 0x00000001  
+S4      : 0x4ff444ac  S5      : 0xc36ee677  S6      : 0x0237a740  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x0913c606  T4      : 0x0493c509  T5      : 0x547d4000  T6      : 0x0fbfa097  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@50ms] crc32          cyc=710619356    time_ms=  1776.548 result=37201728 bad=0 verify=PASS rounds=33 avg=9us max=10us
+[B1] stringsearch1  rep=131072   cyc=643508482    time_ms=  1608.771 result=36 bad=0 verify=PASS
+[B2@600ms] stringsearch1  cyc=643409822    time_ms=  1608.525 result=36 bad=0 verify=PASS rounds=3 avg=15us max=18us
+E (25252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (25252) task_wdt:  - IDLE (CPU 0)
+E (25252) task_wdt: Tasks currently running:
+E (25252) task_wdt: CPU 0: main
+E (25252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4000dd1a  RA      : 0x4000dd08  SP      : 0x4ff43bd0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4ff3f000  T1      : 0x4ff3e0a6  T2      : 0x53634294  
+S0/FP   : 0x00000003  S1      : 0x4ff2cb24  A0      : 0x4ff3e5ac  A1      : 0x4ff3e6ac  
+A2      : 0x00000003  A3      : 0x4ff3e5af  A4      : 0x4ff3eaac  A5      : 0x4ff3e908  
+A6      : 0x4ff2cd8b  A7      : 0x4ff3e1a4  S2      : 0x4ff3e5a8  S3      : 0x4ff3e000  
+S4      : 0x4ff444ac  S5      : 0x3a865866  S6      : 0x00000024  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x4ff2cd8e  T4      : 0x4ff3e0a4  T5      : 0xfffffffe  T6      : 0x00000066  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@100ms] stringsearch1  cyc=682664164    time_ms=  1706.660 result=36 bad=0 verify=PASS rounds=17 avg=13us max=14us
+[B2@50ms] stringsearch1  cyc=644581541    time_ms=  1611.454 result=36 bad=0 verify=PASS rounds=32 avg=13us max=14us
+[B1] whetstone      rep=1024     cyc=812968246    time_ms=  2032.421 result=0 bad=0 verify=GOLD-OK
+E (30252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (30252) task_wdt:  - IDLE (CPU 0)
+E (30252) task_wdt: Tasks currently running:
+E (30252) task_wdt: CPU 0: main
+E (30252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40011cdc  RA      : 0x40011b14  SP      : 0x4ff442c0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x810e9221  T1      : 0x00000000  T2      : 0x0000ffff  
+S0/FP   : 0x40025a84  S1      : 0x00000000  A0      : 0x00000080  A1      : 0x67420eff  
+A2      : 0x98bdf100  A3      : 0x0060c768  A4      : 0x009db573  A5      : 0x09df8000  
+A6      : 0x98bdf080  A7      : 0x00000008  S2      : 0xffffffff  S3      : 0x4c5ef800  
+S4      : 0x003063b4  S5      : 0x4ff3f000  S6      : 0xb7df37c6  S7      : 0x2cc7586f  
+S8      : 0x954fdfdf  S9      : 0xb7e3285c  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x0000ffff  T4      : 0x3fe00000  T5      : 0x0000b000  T6      : 0x443d1380  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@600ms] whetstone      cyc=851181583    time_ms=  2127.954 result=0 bad=0 verify=GOLD-OK rounds=4 avg=13us max=17us
+[B2@100ms] whetstone      cyc=813120605    time_ms=  2032.802 result=0 bad=0 verify=GOLD-OK rounds=20 avg=12us max=13us
+E (35252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (35252) task_wdt:  - IDLE (CPU 0)
+E (35252) task_wdt: Tasks currently running:
+E (35252) task_wdt: CPU 0: main
+E (35252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40011b98  RA      : 0x40011b14  SP      : 0x4ff442c0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x810e9221  T1      : 0x00000000  T2      : 0x0000ffff  
+S0/FP   : 0x40025a84  S1      : 0x00000000  A0      : 0x3136b917  A1      : 0x3fe24727  
+A2      : 0xd52d3051  A3      : 0xc0874910  A4      : 0x7ff00000  A5      : 0x00000001  
+A6      : 0x3fe00000  A7      : 0x00000000  S2      : 0x3fe24727  S3      : 0x3136b917  
+S4      : 0x00000027  S5      : 0x4ff3f000  S6      : 0xb7df37c6  S7      : 0x2cc7586f  
+S8      : 0x954fdfdf  S9      : 0xb7e3285c  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x0000ffff  T4      : 0x2f4d9516  T5      : 0x0000f800  T6      : 0xa1ec9072  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@50ms] whetstone      cyc=851440556    time_ms=  2128.601 result=0 bad=0 verify=GOLD-OK rounds=38 avg=12us max=13us
+[B1] rijndael       rep=1024     cyc=1352924939   time_ms=  3382.312 result=0 bad=0 verify=GOLD-OK
+E (40252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (40252) task_wdt:  - IDLE (CPU 0)
+E (40252) task_wdt: Tasks currently running:
+E (40252) task_wdt: CPU 0: main
+E (40252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40009880  RA      : 0x400072da  SP      : 0x4ff44130  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0xce59c405  T1      : 0x7540c3dd  T2      : 0x63421085  
+S0/FP   : 0x269c3a5b  S1      : 0x670a0cb1  A0      : 0x00017513  A1      : 0x4ff441c4  
+A2      : 0x0000005d  A3      : 0x5d44fc37  A4      : 0x4ff4430c  A5      : 0x4002708c  
+A6      : 0x38d90000  A7      : 0xdec5d92c  S2      : 0xdfd29c59  S3      : 0x10856342  
+S4      : 0x434089cc  S5      : 0xedc9d3d3  S6      : 0xb1670a0c  S7      : 0x74805fe2  
+S8      : 0x161a121c  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x01d5030f  T4      : 0x000000de  T5      : 0x779ed967  T6      : 0x929be28e  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@600ms] rijndael       cyc=1391365568   time_ms=  3478.414 result=0 bad=0 verify=GOLD-OK rounds=6 avg=99us max=273us
+E (45252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (45252) task_wdt:  - IDLE (CPU 0)
+E (45252) task_wdt: Tasks currently running:
+E (45252) task_wdt: CPU 0: main
+E (45252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40008104  RA      : 0x4000723c  SP      : 0x4ff44150  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x5c343468  T1      : 0x1f63b25b  T2      : 0xad92923f  
+S0/FP   : 0x40027538  S1      : 0x400275fc  A0      : 0xf8b186f0  A1      : 0x4ff441b4  
+A2      : 0x400274bc  A3      : 0xa06060c0  A4      : 0x4ff4420c  A5      : 0x4002748c  
+A6      : 0x40027814  A7      : 0x00000218  S2      : 0xc3414182  S3      : 0x400275a8  
+S4      : 0x00000090  S5      : 0x9f7575ea  S6      : 0x5dfea3a3  S7      : 0xa8fc5454  
+S8      : 0x26ebebcd  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x011c33f2  T4      : 0x6dd2d2bf  T5      : 0x0000014c  T6      : 0x8f8c8c03  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@100ms] rijndael       cyc=1392044337   time_ms=  3480.111 result=0 bad=0 verify=GOLD-OK rounds=33 avg=64us max=66us
+[B2@50ms] rijndael       cyc=1354769622   time_ms=  3386.924 result=0 bad=0 verify=GOLD-OK rounds=64 avg=64us max=66us
+E (50252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (50252) task_wdt:  - IDLE (CPU 0)
+E (50252) task_wdt: Tasks currently running:
+E (50252) task_wdt: CPU 0: main
+E (50252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4000ce5a  RA      : 0x4000bdf6  SP      : 0x4ff44370  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x00000000  T1      : 0x000000b7  T2      : 0x00000000  
+S0/FP   : 0x4ff3e020  S1      : 0x00000001  A0      : 0x4ff3e06e  A1      : 0x4ff3df47  
+A2      : 0x4ff3de46  A3      : 0x4ff3de60  A4      : 0xffb60000  A5      : 0x00000049  
+A6      : 0x000000ff  A7      : 0x0000005b  S2      : 0x4ff3d8c0  S3      : 0x4ff3d9c0  
+S4      : 0x4ff3dc20  S5      : 0x40028000  S6      : 0x0000000f  S7      : 0x00000002  
+S8      : 0x00000030  S9      : 0x4ff3f816  S10     : 0x4ff3f85c  S11     : 0x00000001  
+T3      : 0x00000067  T4      : 0x00000049  T5      : 0x00000035  T6      : 0x00000075  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B1] picojpeg       rep=1024     cyc=772981349    time_ms=  1932.453 result=0 bad=0 verify=GOLD-OK
+[B2@600ms] picojpeg       cyc=735144675    time_ms=  1837.862 result=0 bad=0 verify=GOLD-OK rounds=4 avg=150us max=408us
+[B2@100ms] picojpeg       cyc=735434671    time_ms=  1838.587 result=0 bad=0 verify=GOLD-OK rounds=19 avg=64us max=66us
+E (55252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (55252) task_wdt:  - IDLE (CPU 0)
+E (55252) task_wdt: Tasks currently running:
+E (55252) task_wdt: CPU 0: main
+E (55252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4000ce54  RA      : 0x4000bdf6  SP      : 0x4ff44370  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x00000000  T1      : 0x000000b7  T2      : 0x00000000  
+S0/FP   : 0x4ff3e020  S1      : 0x00000001  A0      : 0x4ff3e070  A1      : 0x4ff3df48  
+A2      : 0x4ff3de47  A3      : 0x4ff3de60  A4      : 0xffffff00  A5      : 0x000000ff  
+A6      : 0x000000ff  A7      : 0x0000005b  S2      : 0x4ff3d8c0  S3      : 0x4ff3d9c0  
+S4      : 0x4ff3dc20  S5      : 0x40028000  S6      : 0x0000000f  S7      : 0x00000002  
+S8      : 0x00000030  S9      : 0x4ff3f816  S10     : 0x4ff3f85c  S11     : 0x00000001  
+T3      : 0x00000067  T4      : 0x000000ff  T5      : 0x000000ff  T6      : 0x00000080  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@50ms] picojpeg       cyc=774131320    time_ms=  1935.328 result=0 bad=0 verify=GOLD-OK rounds=38 avg=64us max=66us
+==== done ====
+I (56872) main_task: Returned from app_main()

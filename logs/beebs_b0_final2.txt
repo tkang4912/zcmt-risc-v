@@ -1,0 +1,98 @@
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1580
+load:0x4ffac2c0,len:0x1004
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (25) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (26) boot: compile time Dec 14 2026 20:46:45
+W (26) boot: Unicore bootloader
+I (27) boot: chip revision: v3.2
+I (29) boot.esp32p4: SPI Speed      : 80MHz
+I (33) boot.esp32p4: SPI Mode       : DIO
+I (36) boot.esp32p4: SPI Flash Size : 2MB
+I (40) boot: Partition Table:
+I (43) boot: ## Label            Usage          Type ST Offset   Length
+I (49) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (56) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (62) boot:  2 factory          factory app      00 00 00010000 00100000
+I (70) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=08c7ch ( 35964) map
+I (83) esp_image: segment 1: paddr=00018ca4 vaddr=30100000 size=001d4h (   468) load
+I (85) esp_image: segment 2: paddr=00018e80 vaddr=301001e0 size=00044h (    68) load
+I (92) esp_image: segment 3: paddr=00018ecc vaddr=4ff20000 size=0714ch ( 29004) load
+I (105) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=181ach ( 98732) map
+I (122) esp_image: segment 5: paddr=000381d4 vaddr=4ff2714c size=05574h ( 21876) load
+I (128) esp_image: segment 6: paddr=0003d750 vaddr=4ff2c700 size=017b8h (  6072) load
+I (132) boot: Loaded app from partition at offset 0x10000
+I (144) cpu_start: Unicore app
+I (144) cpu_start: Single core mode
+I (154) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (154) cpu_start: Pro cpu start user code
+I (154) cpu_start: cpu freq: 400000000 Hz
+I (156) app_init: Application information:
+I (160) app_init: Project name:     beebs_p4
+I (164) app_init: App version:      1
+I (167) app_init: Compile time:     Dec 14 2026 20:45:24
+I (172) app_init: ELF file SHA256:  2171f0f6d...
+I (177) app_init: ESP-IDF:          a45de8cc
+I (181) efuse_init: Min chip rev:     v3.1
+I (184) efuse_init: Max chip rev:     v3.99 
+I (188) efuse_init: Chip rev:         v3.2
+I (192) heap_init: Initializing. RAM available for dynamic allocation:
+I (198) heap_init: At 4FF30A30 len 0008A590 (553 KiB): RETENT_RAM
+I (204) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (210) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (215) heap_init: At 30100224 len 00001DDC (7 KiB): SPM
+I (220) spi_flash: detected chip: gd
+I (223) spi_flash: flash io: dio
+W (226) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (238) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (245) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (251) main_task: Started on CPU0
+I (251) main_task: Calling app_main()
+
+==== BEEBS on ESP32-P4, B0 baseline (no Zcmt) ====
+[B0] bs             rep=16777216 cyc=1059432491   time_ms=  2648.581 result=0 bad=0 verify=GOLD-OK
+[B0] crc32          rep=8192     cyc=680469454    time_ms=  1701.174 result=37201728 bad=0 verify=PASS
+E (5251) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (5251) task_wdt:  - IDLE (CPU 0)
+E (5251) task_wdt: Tasks currently running:
+E (5251) task_wdt: CPU 0: main
+E (5251) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4000d83e  RA      : 0x4000d82a  SP      : 0x4ff34e70  GP      : 0x4ff2cf00  
+TP      : 0x4ff35760  T0      : 0x4ff30000  T1      : 0x4ff2f25e  T2      : 0x00000200  
+S0/FP   : 0x00000003  S1      : 0x4ff2c724  A0      : 0x4ff2f764  A1      : 0x4ff2f864  
+A2      : 0x00000003  A3      : 0x4ff2f767  A4      : 0x4ff2fc64  A5      : 0x4ff2fba4  
+A6      : 0x4ff2c98b  A7      : 0x4ff2f35c  S2      : 0x4ff2f760  S3      : 0x4ff2f000  
+S4      : 0x6e01bbc8  S5      : 0x00020000  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x00000024  S9      : 0x4000699a  S10     : 0x400259f0  S11     : 0x00000024  
+T3      : 0x4ff2c98e  T4      : 0x4ff2f25c  T5      : 0xfffffffe  T6      : 0x00000066  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B0] stringsearch1  rep=131072   cyc=693005297    time_ms=  1732.513 result=36 bad=0 verify=PASS
+[B0] whetstone      rep=1024     cyc=815048309    time_ms=  2037.621 result=0 bad=0 verify=GOLD-OK
+E (10251) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (10251) task_wdt:  - IDLE (CPU 0)
+E (10251) task_wdt: Tasks currently running:
+E (10251) task_wdt: CPU 0: main
+E (10251) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40007f26  RA      : 0x40007088  SP      : 0x4ff353f0  GP      : 0x4ff2cf00  
+TP      : 0x4ff35760  T0      : 0x400275c0  T1      : 0x00039760  T2      : 0x0fab7490  
+S0/FP   : 0x4002723c  S1      : 0x20e9e9c9  A0      : 0x400272dc  A1      : 0x4ff35454  
+A2      : 0x40027434  A3      : 0x000000e5  A4      : 0x4ff354ac  A5      : 0x40027214  
+A6      : 0x00003ead  A7      : 0x0000c889  S2      : 0x4002740c  S3      : 0x40027454  
+S4      : 0x0ef3f3fd  S5      : 0x9a7676ec  S6      : 0xa06060c0  S7      : 0x69b869f6  
+S8      : 0xe96bebef  S9      : 0x40007166  S10     : 0x40025a28  S11     : 0x00000000  
+T3      : 0x2a5c0a7e  T4      : 0x00c8897e  T5      : 0x039760ab  T6      : 0x0000002a  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B0] rijndael       rep=1024     cyc=1400334486   time_ms=  3500.836 result=0 bad=0 verify=GOLD-OK
+[B0] picojpeg       rep=1024     cyc=732967041    time_ms=  1832.418 result=0 bad=0 verify=GOLD-OK
+==== done ====
+I (13721) main_task: Returned from app_main()

@@ -1,0 +1,545 @@
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1580
+load:0x4ffac2c0,len:0x1004
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (25) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (26) boot: compile time Dec 14 2026 20:46:45
+W (26) boot: Unicore bootloader
+I (27) boot: chip revision: v3.2
+I (29) boot.esp32p4: SPI Speed      : 80MHz
+I (33) boot.esp32p4: SPI Mode       : DIO
+I (36) boot.esp32p4: SPI Flash Size : 2MB
+I (40) boot: Partition Table:
+I (43) boot: ## Label            Usage          Type ST Offset   Length
+I (49) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (56) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (62) boot:  2 factory          factory app      00 00 00010000 00100000
+I (70) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=08f34h ( 36660) map
+I (83) esp_image: segment 1: paddr=00018f5c vaddr=30100000 size=001d4h (   468) load
+I (85) esp_image: segment 2: paddr=00019138 vaddr=301001e0 size=00044h (    68) load
+I (92) esp_image: segment 3: paddr=00019184 vaddr=4ff20000 size=06e94h ( 28308) load
+I (104) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=186e0h (100064) map
+I (122) esp_image: segment 5: paddr=00038708 vaddr=4ff26e94 size=05c4ch ( 23628) load
+I (128) esp_image: segment 6: paddr=0003e35c vaddr=4ff2cb00 size=01ac4h (  6852) load
+I (133) boot: Loaded app from partition at offset 0x10000
+I (144) cpu_start: Unicore app
+I (144) cpu_start: Single core mode
+I (154) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (154) cpu_start: Pro cpu start user code
+I (155) cpu_start: cpu freq: 400000000 Hz
+I (156) app_init: Application information:
+I (160) app_init: Project name:     beebs_p4
+I (164) app_init: App version:      1
+I (168) app_init: Compile time:     Dec 14 2026 20:45:24
+I (173) app_init: ELF file SHA256:  440b3b5d1...
+I (177) app_init: ESP-IDF:          a45de8cc
+I (181) efuse_init: Min chip rev:     v3.1
+I (185) efuse_init: Max chip rev:     v3.99 
+I (189) efuse_init: Chip rev:         v3.2
+I (193) heap_init: Initializing. RAM available for dynamic allocation:
+I (199) heap_init: At 4FF3F8A0 len 0007B720 (493 KiB): RETENT_RAM
+I (205) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (210) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (215) heap_init: At 30100224 len 00001DDC (7 KiB): SPM
+I (221) spi_flash: detected chip: gd
+I (224) spi_flash: flash io: dio
+W (227) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (239) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (245) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (252) main_task: Started on CPU0
+I (252) main_task: Calling app_main()
+
+==== BEEBS on ESP32-P4, B1/B2 (Zcmt call sites + rr) ====
+[B1] bs             rep=16777216 cyc=1284402209   time_ms=  3211.006 result=0 bad=0 verify=GOLD-OK
+[rr] copy=4715 msync=6221 tbl=3123 fence.i=524 csr=891 total=15477 cyc
+[rr] copy=262 msync=1608 tbl=1512 fence.i=524 csr=8 total=3917 cyc
+E (5252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (5252) task_wdt:  - IDLE (CPU 0)
+E (5252) task_wdt: Tasks currently running:
+E (5252) task_wdt: CPU 0: main
+E (5252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40006aa8  RA      : 0x40006ad4  SP      : 0x4ff44400  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x53e3fff7  
+S0/FP   : 0x40025a70  S1      : 0x40025a70  A0      : 0x00000008  A1      : 0x00000000  
+A2      : 0x0000000e  A3      : 0x00000008  A4      : 0x4ff2cce8  A5      : 0x00000007  
+A6      : 0x4ff2ccb0  A7      : 0x4fc11284  S2      : 0x0087580c  S3      : 0x00000000  
+S4      : 0x4ff444ac  S5      : 0x52ddf848  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x97138785  T4      : 0x97420037  T5      : 0x8a634314  T6      : 0x5a6300a6  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@600ms] bs             cyc=1389974297   time_ms=  3474.936 result=0 bad=0 verify=GOLD-OK rounds=6 avg=14us max=38us
+[rr] copy=286 msync=1774 tbl=1616 fence.i=524 csr=19 total=4222 cyc
+[rr] copy=274 msync=1604 tbl=1538 fence.i=524 csr=8 total=3951 cyc
+E (10252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (10252) task_wdt:  - IDLE (CPU 0)
+E (10252) task_wdt: Tasks currently running:
+E (10252) task_wdt: CPU 0: main
+E (10252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400067de  RA      : 0x400067c4  SP      : 0x4ff44410  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x53e3fff7  
+S0/FP   : 0x40025a70  S1      : 0x40025a70  A0      : 0x00000000  A1      : 0x00000004  
+A2      : 0x00000004  A3      : 0x00000008  A4      : 0x00000039  A5      : 0x000003ff  
+A6      : 0x4ff2ccb0  A7      : 0x4fc11284  S2      : 0x00fe0c39  S3      : 0x00000000  
+S4      : 0x4ff444ac  S5      : 0xa5b9cf5c  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x97138785  T4      : 0x97420037  T5      : 0x8a634314  T6      : 0x5a6300a6  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@100ms] bs             cyc=1369946218   time_ms=  3424.866 result=0 bad=0 verify=GOLD-OK rounds=35 avg=9us max=10us
+[rr] copy=277 msync=1758 tbl=1627 fence.i=524 csr=19 total=4208 cyc
+[rr] copy=286 msync=1625 tbl=1523 fence.i=524 csr=8 total=3969 cyc
+[B2@50ms] bs             cyc=1327561799   time_ms=  3318.904 result=0 bad=0 verify=GOLD-OK rounds=67 avg=9us max=10us
+E (15252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (15252) task_wdt:  - IDLE (CPU 0)
+E (15252) task_wdt: Tasks currently running:
+E (15252) task_wdt: CPU 0: main
+E (15252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4fc193ee  RA      : 0x4fc1b198  SP      : 0x4ff443c0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc0b580  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x1326d85f  S1      : 0x00000354  A0      : 0x4ff445d4  A1      : 0x00000200  
+A2      : 0x4ffbb3cc  A3      : 0x519d10f5  A4      : 0x519d10f4  A5      : 0x4ff3f000  
+A6      : 0xa0000000  A7      : 0x0000000a  S2      : 0x40025c90  S3      : 0x00000001  
+S4      : 0x4ff444ac  S5      : 0x4688f41c  S6      : 0x0237a740  S7      : 0x00000000  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B1] crc32          rep=8192     cyc=710466871    time_ms=  1776.167 result=37201728 bad=0 verify=PASS
+E (15472) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (15472) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr] copy=335 msync=6944225 tbl=1808 fence.i=524 csr=19 total=6946914 cyc
+E (16072) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (16072) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr] copy=329 msync=4810910 tbl=1686 fence.i=524 csr=8 total=4813460 cyc
+E (16672) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (16672) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[B2@600ms] crc32          cyc=694150147    time_ms=  1735.375 result=37201728 bad=0 verify=PASS rounds=3 avg=13811us max=17367us
+E (17202) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17212) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr] copy=302 msync=7819932 tbl=1816 fence.i=524 csr=19 total=7822596 cyc
+E (17312) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17312) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr] copy=333 msync=4810932 tbl=1688 fence.i=524 csr=8 total=4813488 cyc
+E (17412) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17412) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17512) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17512) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17612) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17612) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17712) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17712) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17812) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17812) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17912) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (17912) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18012) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18012) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18112) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18112) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18212) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18212) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18312) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18312) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18412) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18412) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18512) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18512) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18612) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18622) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18722) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18722) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18822) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18822) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18922) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (18922) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19022) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19022) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19122) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19122) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[B2@100ms] crc32          cyc=776858504    time_ms=  1942.146 result=37201728 bad=0 verify=PASS rounds=20 avg=12409us max=19556us
+E (19172) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19172) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr] copy=311 msync=4811080 tbl=1808 fence.i=524 csr=19 total=4813745 cyc
+E (19222) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19222) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[rr] copy=333 msync=4810934 tbl=1688 fence.i=524 csr=8 total=4813490 cyc
+E (19272) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19272) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19322) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19332) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19382) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19382) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19432) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19432) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19482) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19482) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19532) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19532) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19582) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19582) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19632) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19632) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19682) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19692) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19742) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19742) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19792) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19792) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19842) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19842) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19892) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19892) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19942) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19942) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19992) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (19992) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20042) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20052) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20102) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20102) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20152) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20152) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20202) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20202) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (20252) task_wdt:  - IDLE (CPU 0)
+E (20252) task_wdt: Tasks currently running:
+E (20252) task_wdt: CPU 0: main
+E (20252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4fc193c2  RA      : 0x4fc1b198  SP      : 0x4ff443d0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4fc0b580  T1      : 0xfffffff0  T2      : 0x00a447b3  
+S0/FP   : 0xfb2ac163  S1      : 0x00000151  A0      : 0x0aeea48a  A1      : 0x00000000  
+A2      : 0x4ffbb3cc  A3      : 0xb3a90590  A4      : 0xb3a9058f  A5      : 0xfbd44c65  
+A6      : 0x01312d00  A7      : 0x4fc11284  S2      : 0x40025c90  S3      : 0x00000001  
+S4      : 0x4ff444ac  S5      : 0xc89a864f  S6      : 0x0237a740  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x0493c909  T5      : 0x547d4000  T6      : 0x0fbfa097  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (20352) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20362) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20402) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20402) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20452) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20452) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20502) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20502) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20552) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20552) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20602) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20602) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20652) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20652) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20702) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20712) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20762) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20762) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20812) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20812) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20862) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20862) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20912) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20912) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20962) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (20962) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21012) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21012) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21062) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21072) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21122) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21122) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21172) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21172) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21222) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21222) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21272) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21272) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21322) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21322) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21372) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21372) cache: esp_cache_msync(122): start address: 0x4ff362c0, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21422) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+E (21432) cache: esp_cache_msync(122): start address: 0x4ff2f100, or the size: 0x60 is(are) not aligned with cache line size (0x40)B
+[B2@50ms] crc32          cyc=926260407    time_ms=  2315.651 result=37201728 bad=0 verify=PASS rounds=43 avg=12240us max=20934us
+[B1] stringsearch1  rep=131072   cyc=644455468    time_ms=  1611.139 result=36 bad=0 verify=PASS
+[rr] copy=3604 msync=1892 tbl=1630 fence.i=524 csr=19 total=7672 cyc
+[rr] copy=1855 msync=1766 tbl=1562 fence.i=524 csr=8 total=5718 cyc
+[B2@600ms] stringsearch1  cyc=644246330    time_ms=  1610.616 result=36 bad=0 verify=PASS rounds=3 avg=15us max=19us
+[rr] copy=1896 msync=1907 tbl=1629 fence.i=524 csr=19 total=5978 cyc
+[rr] copy=1870 msync=1767 tbl=1561 fence.i=524 csr=8 total=5733 cyc
+E (25252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (25252) task_wdt:  - IDLE (CPU 0)
+E (25252) task_wdt: Tasks currently running:
+E (25252) task_wdt: CPU 0: main
+E (25252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4000ddb4  RA      : 0x4000dd5c  SP      : 0x4ff43bd0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x4ff3f000  T1      : 0x4ff3e0a6  T2      : 0x53634294  
+S0/FP   : 0x00000003  S1      : 0x4ff2cb24  A0      : 0x4ff3e5ac  A1      : 0x4ff3e6ac  
+A2      : 0x00000001  A3      : 0x4ff3eeb0  A4      : 0x00000063  A5      : 0x4ff3ecc8  
+A6      : 0x00000002  A7      : 0x4ff3eab0  S2      : 0x4ff3e5a8  S3      : 0x4ff3e000  
+S4      : 0x4ff444ac  S5      : 0x4ca7d62f  S6      : 0x00000024  S7      : 0x00000001  
+S8      : 0x4ff444b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x4ff2cd8e  T4      : 0x4ff3e0a4  T5      : 0xfffffffe  T6      : 0x00000066  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@100ms] stringsearch1  cyc=683377534    time_ms=  1708.444 result=36 bad=0 verify=PASS rounds=17 avg=13us max=14us
+[rr] copy=1913 msync=1888 tbl=1629 fence.i=524 csr=19 total=5976 cyc
+[rr] copy=1856 msync=1805 tbl=1561 fence.i=524 csr=8 total=5757 cyc
+[B2@50ms] stringsearch1  cyc=644719481    time_ms=  1611.799 result=36 bad=0 verify=PASS rounds=32 avg=13us max=14us
+[B1] whetstone      rep=1024     cyc=813192297    time_ms=  2032.981 result=0 bad=0 verify=GOLD-OK
+E (30052) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (30052) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+[rr] copy=2930 msync=4880591 tbl=1863 fence.i=524 csr=19 total=4885930 cyc
+E (30252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (30252) task_wdt:  - IDLE (CPU 0)
+E (30252) task_wdt: Tasks currently running:
+E (30252) task_wdt: CPU 0: main
+E (30252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4fc195b2  RA      : 0x40011fa0  SP      : 0x4ff441f0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x0000001e  T1      : 0x00000000  T2      : 0x0000ffff  
+S0/FP   : 0x3fc063c2  S1      : 0x3e0669ac  A0      : 0x3e6f5169  A1      : 0x3fc063c2  
+A2      : 0x3e6f5169  A3      : 0x3fc063c2  A4      : 0xd5e4f1d8  A5      : 0x000007ff  
+A6      : 0x3fb00000  A7      : 0x00000000  S2      : 0x00000008  S3      : 0x00000001  
+S4      : 0xbdea39ef  S5      : 0x35793c76  S6      : 0xffffffff  S7      : 0x40026000  
+S8      : 0x954fdfdf  S9      : 0xb7e3285c  S10     : 0x3fc063c2  S11     : 0x3e6f5169  
+T3      : 0x0000ffff  T4      : 0x654f14c3  T5      : 0x00004000  T6      : 0x757b5228  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (30662) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (30662) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+[rr] copy=1105 msync=4880562 tbl=1810 fence.i=524 csr=19 total=4884023 cyc
+E (31262) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (31262) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (31872) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (31872) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32212) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32212) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+[B2@600ms] whetstone      cyc=881038569    time_ms=  2202.596 result=0 bad=0 verify=GOLD-OK rounds=5 avg=12210us max=12214us
+E (32312) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32312) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+[rr] copy=1149 msync=4880583 tbl=1851 fence.i=524 csr=19 total=4884129 cyc
+E (32422) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32422) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+[rr] copy=1199 msync=4880552 tbl=1807 fence.i=524 csr=19 total=4884104 cyc
+E (32522) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32522) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32632) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32632) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32742) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32742) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32842) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32852) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32952) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (32952) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33062) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33062) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33172) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33172) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33272) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33282) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33382) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33382) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33492) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33492) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33602) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33602) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33702) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33712) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33812) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33812) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33922) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (33922) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34032) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34032) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34132) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34142) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34242) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34242) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34352) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34352) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34462) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34462) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+[B2@100ms] whetstone      cyc=920902230    time_ms=  2302.256 result=0 bad=0 verify=GOLD-OK rounds=21 avg=12209us max=12210us
+E (34562) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34562) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+[rr] copy=1167 msync=5203348 tbl=1851 fence.i=524 csr=19 total=5206912 cyc
+E (34612) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34612) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+[rr] copy=1158 msync=4880580 tbl=1807 fence.i=524 csr=19 total=4884091 cyc
+E (34662) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34662) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34712) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34712) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34762) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34772) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34822) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34822) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34872) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34872) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34922) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34922) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34972) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (34972) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35022) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35032) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35082) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35082) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35132) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35132) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35182) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35182) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35232) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35232) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (35252) task_wdt:  - IDLE (CPU 0)
+E (35252) task_wdt: Tasks currently running:
+E (35252) task_wdt: CPU 0: main
+E (35252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40011d4c  RA      : 0x40011b68  SP      : 0x4ff442c0  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0x810e9221  T1      : 0x00000000  T2      : 0x0000ffff  
+S0/FP   : 0x40025ac4  S1      : 0x00000000  A0      : 0x00000200  A1      : 0x00000001  
+A2      : 0xa9b2ac00  A3      : 0x0060fb35  A4      : 0x00150fd8  A5      : 0x868b8e00  
+A6      : 0xa9b2aa00  A7      : 0x00000009  S2      : 0xffffffff  S3      : 0xd4d95600  
+S4      : 0x00307d9a  S5      : 0x4ff3f000  S6      : 0xb7df37c6  S7      : 0x2cc7586f  
+S8      : 0x954fdfdf  S9      : 0xb7e3285c  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x0000ffff  T4      : 0x3fe00000  T5      : 0x0000e800  T6      : 0x5a4d37b7  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (35362) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35362) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35412) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35412) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35462) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35462) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35512) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35512) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35562) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35562) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35612) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35612) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35672) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35672) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35722) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35722) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35772) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35772) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35822) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35822) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35872) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35872) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35932) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35932) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35982) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (35982) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36032) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36032) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36082) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36082) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36132) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36132) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36182) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36192) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36242) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36242) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36292) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36292) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36342) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36342) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36392) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36392) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36442) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36452) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36502) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36502) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36552) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36552) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36602) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36602) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36652) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36652) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36702) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36702) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36762) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36762) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36812) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36812) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36862) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36862) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36912) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36912) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36962) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (36962) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37022) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37022) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37072) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37072) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37122) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37122) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37172) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37172) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37222) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37222) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37282) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37282) cache: esp_cache_msync(122): start address: 0x4ff2f5c0, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37332) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+E (37332) cache: esp_cache_msync(122): start address: 0x4ff36780, or the size: 0x260 is(are) not aligned with cache line size (0x40)B
+[B2@50ms] whetstone      cyc=1121661553   time_ms=  2804.154 result=0 bad=0 verify=GOLD-OK rounds=53 avg=12355us max=19123us
+E (40252) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (40252) task_wdt:  - IDLE (CPU 0)
+E (40252) task_wdt: Tasks currently running:
+E (40252) task_wdt: CPU 0: main
+E (40252) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40008684  RA      : 0x4000723c  SP      : 0x4ff44150  GP      : 0x4ff2d300  
+TP      : 0x4ff44550  T0      : 0xae000000  T1      : 0x60202040  T2      : 0xb8b86bd3  
+S0/FP   : 0x00f95757  S1      : 0xadb2a7f8  A0      : 0x4002761c  A1      : 0x4ff441b4  
+A2      : 0xee344fec  A3      : 0x03010102  A4      : 0x4ff4420c  A5      : 0x400274cc  
+A6      : 0xefa14a2b  A7      : 0x63212142  S2      : 0x00000328  S3      : 0x4002755c  
+S4      : 0xa56363c6  S5      : 0x76dbdbad  S6      : 0xbf9c9c23  S7      : 0xd3b8b86b  
+S8      : 0xe96bebef  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x51c6c697  T4      : 0x00662222  T5      : 0x44000000  T6      : 0xcb1be08b  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B1] rijndael       rep=1024     cyc=1391042970   time_ms=  3477.607 result=0 bad=0 verify=GOLD-OK
+E (40852) cache: esp_cache_msync(122): start address: 0x4ff2f840, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (40862) cache: esp_cache_msync(122): start address: 0x4ff2f840, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+[rr] copy=104362 msync=4950072 tbl=1940 fence.i=524 csr=19 total=5056920 cyc
+E (41462) cache: esp_cache_msync(122): start address: 0x4ff36a00, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (41462) cache: esp_cache_msync(122): start address: 0x4ff36a00, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+[rr] copy=20780 msync=4950025 tbl=1874 fence.i=524 csr=19 total=4973225 cyc
+E (42062) cache: esp_cache_msync(122): start address: 0x4ff2f840, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (42062) cache: esp_cache_msync(122): start address: 0x4ff2f840, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (42662) cache: esp_cache_msync(122): start address: 0x4ff36a00, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (42662) cache: esp_cache_msync(122): start address: 0x4ff36a00, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (42952) cache: esp_cache_msync(122): start address: 0x4ff2f840, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (42952) cache: esp_cache_msync(122): start address: 0x4ff2f840, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (43562) cache: esp_cache_msync(122): start address: 0x4ff36a00, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (43562) cache: esp_cache_msync(122): start address: 0x4ff36a00, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (44172) cache: esp_cache_msync(122): start address: 0x4ff2f840, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (44172) cache: esp_cache_msync(122): start address: 0x4ff2f840, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+[B2@600ms] rijndael       cyc=1393306753   time_ms=  3483.267 result=0 bad=0 verify=GOLD-OK rounds=7 avg=12462us max=12642us
+E (44342) cache: esp_cache_msync(122): start address: 0x4ff36a00, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (44342) cache: esp_cache_msync(122): start address: 0x4ff36a00, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+[rr] copy=20793 msync=4950079 tbl=1940 fence.i=524 csr=19 total=4973358 cyc
+E (44452) cache: esp_cache_msync(122): start address: 0x4ff2f840, or the size: 0x34e0 is(are) not aligned with cache line size (0x40)B
+E (44452) cache: esp_cache_msync(122): start address: 0x4ff2f840, or the size: 0x34e0 is(are)
