@@ -86,15 +86,49 @@ HARM/μRAI 式智能锁：串口收 4 位 PIN，SHA-256 校验（公版实现，
 要点：真实应用场景下重随机化开销 **≈0**（600ms 档 +0.46%，50ms 档反而 -0.23%）；1000 PIN 校验全对（重定位下功能正确）。口径注意：HARM PinLock 是**全固件**随机化（12,584 函数/1,016 调用点），我们只重排热路径（15 槽）——覆盖面不同，论文如实写；全固件版可行（管线自动），留作扩展。
 遗留：首发偶发崩溃——**已修复**：jvt_init 缺表区 cache 同步（详见待办 8）；修复后首发+10 轮压力全干净。
 
+### BEEBS 22 程序（G:\esp\beebs_p4，2026-12-15 完测，3 遍取中位，对标 HARM Table 4 全表）
+
+管线升级：zpatch_beebs.py 支持多程序（22 程序 42 簇函数 40KB 双缓冲 80KB、89/224 槽）；补丁后汇编导出 `main/gen_src/*.s` 由 ninja 正式编译（详见坑 22）。B0（.c 直编）与 B1/B2（gen_src 汇编）同一 cflags；**B0/B1 代码布局有差异，bs 这类密集微内核对布局敏感（B1/B0 1.44，昨天布局 1.19），其余程序 B1/B0 0.94~1.15**。
+
+三遍中位 B2/B0 比率（B0 与 B1/B2 见 logs/b22_b0_final.txt、b22_b12_r1/2/3.txt）：
+
+| 程序 | B0 ms | @600 | @100 | @50 | HARM@50ms |
+|---|---|---|---|---|---|
+| bs* | 2517 | 1.553 | 1.529 | 1.525 | -（自选） |
+| crc32* | 1701 | 1.062 | 1.118 | 1.062 | -（自选） |
+| stringsearch1* | 1740 | 0.986 | 0.932 | 0.932 | -（自选） |
+| whetstone | 2037 | 1.023 | 1.070 | 1.024 | 1.19 |
+| rijndael(=nettle-aes) | 3505 | 1.006 | 1.034 | 1.034 | 2.09 |
+| picojpeg | 1837 | 1.120 | 1.068 | 1.121 | 2.07 |
+| bubblesort | 1997 | 0.942 | 0.989 | 0.941 | 1.02 |
+| dijkstra | 1988 | 1.056 | 1.014 | 1.071 | 1.19 |
+| edn | 1935 | 1.001 | 1.050 | 1.001 | 1.04 |
+| fasta | 2042 | 0.959 | 0.965 | 1.023 | 1.03 |
+| fir | 1953 | 1.057 | 1.016 | 1.023 | 1.39 |
+| huffbench | 2070 | 0.957 | 1.004 | 0.958 | 1.02 |
+| levenshtein | 1934 | 1.016 | 1.016 | 1.066 | 1.09 |
+| matmult-int | 1958 | 1.049 | 1.000 | 1.000 | 1.23 |
+| qrduino | 2066 | 0.976 | 1.023 | 0.977 | 1.23 |
+| sglib-dllist | 1925 | 1.081 | 1.032 | 1.082 | 1.23 |
+| sglib-listinsertsort | 2035 | 0.982 | 1.029 | 0.982 | 1.24 |
+| sglib-listsort | 1950 | 1.003 | 1.011 | 1.071 | 1.10 |
+| sglib-rbtree | 1482 | 1.063 | 1.128 | 1.063 | 1.33 |
+| slre | 2060 | 1.103 | 1.103 | 1.150 | 1.90 |
+| sqrt | 1994 | 1.105 | 1.057 | 1.105 | 1.26 |
+| st | 1961 | 1.098 | 1.050 | 1.050 | 1.29 |
+| **几何平均** | | **1.049** | **1.051** | **1.052** | **1.25~1.28** |
+
+*自选程序（不在 HARM 19 表内）。**22 程序无一高于 HARM 同程序**；除 bs（5.2M jalt/s 密集微内核+布局敏感）外全部 ≤1.15。单轮重排 avg 9µs~3ms（与簇切片大小成正比），最大 9.7ms（fir 首轮），占墙钟 <0.6%。全部 verify PASS/GOLD-OK（重定位下功能正确）。
+
 ### 与 HARM 对比（原文 Table 3/4，NXP LPC55S69 M33@150MHz）
 | | HARM | 我们 |
 |---|---|---|
-| BEEBS 19 程序平均 | **+25%~28%**（周期 200/100/50ms） | 6 程序实测：bs 1.25~1.30×，其余 0.92~1.06× |
+| BEEBS 19 程序平均 | **+25%~28%**（周期 200/100/50ms） | **+4.9%~+5.2%**（600/100/50ms，22 程序几何平均）；19 程序逐个对比全部更低 |
 | PinLock（真实应用） | ≈0%（其 Table 4 最平的一行） | **≈0%（-0.24%~+0.46%）**，覆盖面口径见上文 |
-| 最坏（nettle-aes/picojpeg，密集调用） | **2.03~2.09×** | picojpeg **1.00~1.06×**（BEEBS 版）；CoreMark 密集调用 -0.14% |
+| 最坏（nettle-aes/picojpeg，密集调用） | **2.03~2.09×** | rijndael 1.03×、picojpeg 1.12×；最坏 bs 1.53×（自选程序，HARM 未测） |
 | CoreMark vs 纯 SRAM | -12.4%（374.7 vs 428.0） | +0.33%（B1 vs B0） |
-| 重排动作附加开销 | ≥200ms 时 ≤5.8%；50ms 时 Iperf -19% | 20µs/轮，0.0006% |
-| 单次重排 | ~18ms 级（调用调整占大头，直接调用占 78% 总开销） | 3.6~20µs |
+| 重排动作附加开销 | ≥200ms 时 ≤5.8%；50ms 时 Iperf -19% | 单轮 9µs~3ms（随簇切片），占墙钟 <0.6% |
+| 单次重排 | ~18ms 级（调用调整占大头，直接调用占 78% 总开销） | 3.6µs~3ms（簇越大越贵，无调用调整项） |
 | 代码膨胀 | 10~16% | 调用点 2B cm.jalt（vs jal 4B / auipc+jalr 8B） |
 
 丑话：平台不同（150MHz vs 400MHz），HARM 有 SRAM 加速红利（428 vs flash 262 = +63%）抵消部分插桩税。**论文必须做同板对照（veneer 版 vs 表驱动版）**，见待办⑤。
@@ -122,6 +156,8 @@ HARM/μRAI 式智能锁：串口收 4 位 PIN，SHA-256 校验（公版实现，
 19. **esp_cache_msync 对齐要求是 64B 不是 32B**（P4 cache line=0x40）：起始地址和长度都必须 64 对齐，否则调用被拒绝，且**报错路径走 ESP_LOG→UART 打印，一次几毫秒**——症状是"单轮重排恒定 12ms"，实际缓存同步根本没执行。日志里 `E (xxx) cache: ... not aligned with cache line size (0x40)B` 即此坑。
 20. **-O2 会把内层函数内联/尾调用化，call 没了就没法补丁**：热点函数加 `__attribute__((noinline))`；尾调用（`return f()`）用 volatile 中转变量强制普通调用；纯函数+常量实参会被常量传播整删调用点（noinline 也拦不住，只能接受）。static/inline 函数跨编译单元不可链接，进簇必须去 static。
 21. **重排必须逐函数 msync 合并为整窗一次**：29KB×14 次 msync 慢；且 medlow 模式是函数体可搬移的前提（medany 的 auipc PC 相对寻址搬移即坏）。jvt 预测器每核一份：BEEBS/真实程序要先 `csrw 0x7c1, mhcr|0x1030`（RS|BFE|BTB，zcmt_bench 验证值），否则散布调用点每次 cm.jalt 罚 ~14 周期（bs 实测 +23%）。
+22. **补丁器直写 obj 会被 ninja 冲掉**：ninja 检测到 obj 被外部修改（mtime ≠ .ninja_log 记录）→ 从 .c 重编覆盖，cm.jalt 全丢（6 程序版侥幸存活、22 程序版翻车，ELF 里 jalt=0 才暴露）。正路=补丁器把补丁后 .s 导出到 `main/gen_src/`，CMakeLists 按 gen_src 非空自动切换（build#1 .c / build#2 .s + BEEBS_WITH_ZCMT）。配套坑：a) static/编译器拆分符号（.part.0/.constprop.0）是 local，不能跨 TU 引用——簇只收 global，local 的用同文件蹦床 `zsl_<file>_<sym>: tail <sym>`（全局）做 jvt 表项；b) 带点符号名用 `__asm__("原名")` 别名；c) libc 符号（rand/printf/memset…）不重声明、引标准头；d) 全局变量撞名（Seed/array/InitSeed…2013 年代码通病）wrap 里 #define 前缀；e) fir 这类"结果无人用"的 benchmark 被 GCC 整个 DCE（benchmark() 13 周期 = 空壳），输出改 volatile + 返回读值；f) esp_cache_msync 标志是 BIT 常量，生成文件里 extern 声明+手写宏避免 esp_cache.h 连带 stdio 冲突；g) jvt 只 224 槽（32..255），22 程序用 89 槽还有余量，更多程序注意溢出（脚本有 assert）。
+23. **CMakeLists 的 if() 里不能调 set_source_files_properties**（"command is not scriptable"）——先在 if 里 set 变量，register 之后再条件调用。file(GLOB) 在 configure 时求值，生成 gen_src 后必须真正 reconfigure（idf.py reconfigure）才生效。
 
 ## 四、安全架构共识（已讨论定稿，实验未做）
 
@@ -204,6 +240,7 @@ UNICORE=y、CONFIG_ESP_INT_WDT=n、TASK_WDT=n（coremark_p4 另有 TASK 栈 8192
 - `logs\bench_predon.txt` — 预测器分项使能实验串口存档
 - `logs\bench_dense_600ms.txt` — 密集调用 600ms 重排复测串口存档（6 遍）
 - `logs\dc_50ms_run1.txt` / `dc_50ms_run2.txt` — 双核 50ms 压力档存档（两次复测）
+- `logs\b22_b0_final.txt` / `b22_b12_r1/2/3.txt` — BEEBS 22 程序 B0/B1/B2 正式数据（3 遍中位）
 - `logs\pinlock_b0.txt` / `pinlock_run1/4/5.txt` — PinLock B0/B1/B2 正式数据（3 遍 ±0.05ms）
 - `scripts\pinlock_test.py` — PinLock 主机脚本（逐相位喂 1000 PIN）
 - `logs\beebs_b0_final4.txt` — B0 最终基线（medlow+noinline 源码）

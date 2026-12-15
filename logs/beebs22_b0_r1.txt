@@ -1,0 +1,1214 @@
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1580
+load:0x4ffac2c0,len:0x1004
+load:0x4ffaefc0,len:0x3734
+entry 0x4ffac2ca
+I (25) boot: ESP-IDF a45de8cc 2nd stage bootloader
+I (26) boot: compile time Dec 14 2026 20:46:45
+W (26) boot: Unicore bootloader
+I (27) boot: chip revision: v3.2
+I (29) boot.esp32p4: SPI Speed      : 80MHz
+I (33) boot.esp32p4: SPI Mode       : DIO
+I (36) boot.esp32p4: SPI Flash Size : 2MB
+I (40) boot: Partition Table:
+I (43) boot: ## Label            Usage          Type ST Offset   Length
+I (49) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (56) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (62) boot:  2 factory          factory app      00 00 00010000 00100000
+I (70) esp_image: segment 0: paddr=00010020 vaddr=40020020 size=0a7f0h ( 42992) map
+I (84) esp_image: segment 1: paddr=0001a818 vaddr=30100000 size=001d4h (   468) load
+I (86) esp_image: segment 2: paddr=0001a9f4 vaddr=301001e0 size=00044h (    68) load
+I (92) esp_image: segment 3: paddr=0001aa40 vaddr=4ff20000 size=055d8h ( 21976) load
+I (103) esp_image: segment 4: paddr=00020020 vaddr=40000020 size=1d6dch (120540) map
+I (125) esp_image: segment 5: paddr=0003d704 vaddr=4ff255d8 size=076f4h ( 30452) load
+I (132) esp_image: segment 6: paddr=00044e00 vaddr=4ff2cd00 size=02388h (  9096) load
+I (138) boot: Loaded app from partition at offset 0x10000
+I (147) cpu_start: Unicore app
+I (148) cpu_start: Single core mode
+I (157) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (158) cpu_start: Pro cpu start user code
+I (158) cpu_start: cpu freq: 400000000 Hz
+I (160) app_init: Application information:
+I (163) app_init: Project name:     beebs_p4
+I (167) app_init: App version:      1
+I (171) app_init: Compile time:     Dec 15 2026 10:09:52
+I (176) app_init: ELF file SHA256:  e57a2a1e8...
+I (180) app_init: ESP-IDF:          a45de8cc
+I (184) efuse_init: Min chip rev:     v3.1
+I (188) efuse_init: Max chip rev:     v3.99 
+I (192) efuse_init: Chip rev:         v3.2
+I (196) heap_init: Initializing. RAM available for dynamic allocation:
+I (202) heap_init: At 4FF426A0 len 00078920 (482 KiB): RETENT_RAM
+I (208) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (213) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (218) heap_init: At 30100224 len 00001DDC (7 KiB): SPM
+I (224) spi_flash: detected chip: gd
+I (227) spi_flash: flash io: dio
+W (230) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (242) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (248) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (255) main_task: Started on CPU0
+I (255) main_task: Calling app_main()
+
+==== BEEBS on ESP32-P4, B1/B2 (Zcmt call sites + rr) ====
+[B1] bs             rep=16777216 cyc=1258444874   time_ms=  3146.112 result=0 bad=0 verify=GOLD-OK
+E (5255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (5255) task_wdt:  - IDLE (CPU 0)
+E (5255) task_wdt: Tasks currently running:
+E (5255) task_wdt: CPU 0: main
+E (5255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40006ad4  RA      : 0x400067c4  SP      : 0x4ff47210  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x53e3fff7  
+S0/FP   : 0x40025b80  S1      : 0x40025b80  A0      : 0x00000000  A1      : 0x00000004  
+A2      : 0x00000004  A3      : 0x00000008  A4      : 0x4ff2ced8  A5      : 0x00000004  
+A6      : 0x4ff2ceb8  A7      : 0x4fc11284  S2      : 0x008cd268  S3      : 0x00000000  
+S4      : 0x4ff472ac  S5      : 0x516556b0  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x97138785  T4      : 0x97420037  T5      : 0x8a634314  T6      : 0x5a6300a6  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@600ms] bs             cyc=1393995944   time_ms=  3484.990 result=0 bad=0 verify=GOLD-OK rounds=6 avg=14us max=38us
+[B2@100ms] bs             cyc=1326555289   time_ms=  3316.388 result=0 bad=0 verify=GOLD-OK rounds=34 avg=9us max=10us
+E (10255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (10255) task_wdt:  - IDLE (CPU 0)
+E (10255) task_wdt: Tasks currently running:
+E (10255) task_wdt: CPU 0: main
+E (10255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40006a9a  RA      : 0x40006ace  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x53e3fff7  
+S0/FP   : 0x40025b80  S1      : 0x40025b80  A0      : 0x00000008  A1      : 0x00000000  
+A2      : 0x00000006  A3      : 0x0000000b  A4      : 0x4ff2cef0  A5      : 0x00000006  
+A6      : 0x4ff2ceb8  A7      : 0x4fc11284  S2      : 0x000337c0  S3      : 0x00000000  
+S4      : 0x4ff472ac  S5      : 0xf392b530  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x97138785  T4      : 0x97420037  T5      : 0x8a634314  T6      : 0x5a6300a6  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@50ms] bs             cyc=1359119216   time_ms=  3397.798 result=0 bad=0 verify=GOLD-OK rounds=67 avg=9us max=10us
+E (15255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (15255) task_wdt:  - IDLE (CPU 0)
+E (15255) task_wdt: Tasks currently running:
+E (15255) task_wdt: CPU 0: main
+E (15255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4fc0b57c  RA      : 0x4fc1b198  SP      : 0x4ff471d0  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc0b580  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x26636910  S1      : 0x0000006f  A0      : 0x79413c32  A1      : 0x00000200  
+A2      : 0x4ffbb3cc  A3      : 0x05c965de  A4      : 0x05c965dd  A5      : 0x26d930ac  
+A6      : 0xa0000000  A7      : 0x0000000a  S2      : 0x40025f90  S3      : 0x00000001  
+S4      : 0x4ff472ac  S5      : 0x44993dde  S6      : 0x0237a740  S7      : 0x00000000  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B1] crc32          rep=8192     cyc=710432519    time_ms=  1776.081 result=37201728 bad=0 verify=PASS
+[B2@600ms] crc32          cyc=672363379    time_ms=  1680.908 result=37201728 bad=0 verify=PASS rounds=3 avg=9us max=10us
+[B2@100ms] crc32          cyc=672419750    time_ms=  1681.049 result=37201728 bad=0 verify=PASS rounds=17 avg=9us max=10us
+E (20255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (20255) task_wdt:  - IDLE (CPU 0)
+E (20255) task_wdt: Tasks currently running:
+E (20255) task_wdt: CPU 0: main
+E (20255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4fc0b584  RA      : 0x4fc1b198  SP      : 0x4ff471c0  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc0b580  T1      : 0xfffffff0  T2      : 0x00a447b3  
+S0/FP   : 0x7d971d9e  S1      : 0x000002bb  A0      : 0x6f641684  A1      : 0x00000000  
+A2      : 0x4ffbb3cc  A3      : 0x665043da  A4      : 0x665043d9  A5      : 0x4ffc0000  
+A6      : 0x01312d00  A7      : 0x4fc11284  S2      : 0x40025f90  S3      : 0x00000001  
+S4      : 0x4ff472ac  S5      : 0xbf24276b  S6      : 0x0237a740  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x0913c606  T4      : 0x0493f909  T5      : 0x547d4000  T6      : 0x0fbfa097  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@50ms] crc32          cyc=710629203    time_ms=  1776.573 result=37201728 bad=0 verify=PASS rounds=33 avg=9us max=10us
+[B1] stringsearch1  rep=131072   cyc=641098040    time_ms=  1602.745 result=36 bad=0 verify=PASS
+[B2@600ms] stringsearch1  cyc=641328119    time_ms=  1603.320 result=36 bad=0 verify=PASS rounds=3 avg=15us max=19us
+E (25255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (25255) task_wdt:  - IDLE (CPU 0)
+E (25255) task_wdt: Tasks currently running:
+E (25255) task_wdt: CPU 0: main
+E (25255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x40010c98  RA      : 0x40006b9c  SP      : 0x4ff471f0  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4ff42000  T1      : 0x4ff2cd25  T2      : 0x53634294  
+S0/FP   : 0x40025bb8  S1      : 0x00000006  A0      : 0x00000000  A1      : 0x4ff2cf93  
+A2      : 0x00000061  A3      : 0x00000063  A4      : 0x00000002  A5      : 0x4ff2cf3f  
+A6      : 0x4ff4132c  A7      : 0x4ff4142c  S2      : 0x0001e5b3  S3      : 0x4ff42000  
+S4      : 0x4ff472ac  S5      : 0x35f74985  S6      : 0x00000024  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x4ff2cf96  T4      : 0x4ff4132e  T5      : 0x00000066  T6      : 0x4ff42000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@100ms] stringsearch1  cyc=679098926    time_ms=  1697.747 result=36 bad=0 verify=PASS rounds=17 avg=14us max=14us
+[B2@50ms] stringsearch1  cyc=641025237    time_ms=  1602.563 result=36 bad=0 verify=PASS rounds=32 avg=13us max=15us
+[B1] whetstone      rep=1024     cyc=812591192    time_ms=  2031.478 result=0 bad=0 verify=GOLD-OK
+E (30255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (30255) task_wdt:  - IDLE (CPU 0)
+E (30255) task_wdt: Tasks currently running:
+E (30255) task_wdt: CPU 0: main
+E (30255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4fc197de  RA      : 0x40016d76  SP      : 0x4ff470c0  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x810e9221  T1      : 0x00000000  T2      : 0x0000ffff  
+S0/FP   : 0x40025bd4  S1      : 0x00000000  A0      : 0x00000000  A1      : 0x3ff00000  
+A2      : 0xc2f8f359  A3      : 0x01a56e1f  A4      : 0xadef7f2f  A5      : 0xade9250e  
+A6      : 0x3da758e9  A7      : 0x00000000  S2      : 0xffffffff  S3      : 0x9ed3ac75  
+S4      : 0x00301fb4  S5      : 0x4002a000  S6      : 0x00000000  S7      : 0x3ff00000  
+S8      : 0x4002a000  S9      : 0xb7e3285c  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x0000ffff  T4      : 0x3fe00000  T5      : 0x00002000  T6      : 0xba629a58  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@600ms] whetstone      cyc=850757793    time_ms=  2126.894 result=0 bad=0 verify=GOLD-OK rounds=4 avg=13us max=17us
+[B2@100ms] whetstone      cyc=812891159    time_ms=  2032.228 result=0 bad=0 verify=GOLD-OK rounds=20 avg=12us max=13us
+E (35255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (35255) task_wdt:  - IDLE (CPU 0)
+E (35255) task_wdt: Tasks currently running:
+E (35255) task_wdt: CPU 0: main
+E (35255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4fc197fc  RA      : 0x40006c9e  SP      : 0x4ff47050  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x00000002  T1      : 0x00000000  T2      : 0x00000200  
+S0/FP   : 0xbfddc178  S1      : 0x0723c87a  A0      : 0x143ec78d  A1      : 0xbfe0fafc  
+A2      : 0xca86b6ce  A3      : 0x3fe7674f  A4      : 0x000f3b66  A5      : 0xffe00000  
+A6      : 0x7fc1f5f8  A7      : 0x7fcece9e  S2      : 0xbfe7674f  S3      : 0xca86b6ce  
+S4      : 0xbdba94c4  S5      : 0xbff216f0  S6      : 0xb7df37c6  S7      : 0x2cc7586f  
+S8      : 0xab0be95b  S9      : 0xbfb0d1fd  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0xc2520c60  T4      : 0x3e615800  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@50ms] whetstone      cyc=851163520    time_ms=  2127.909 result=0 bad=0 verify=GOLD-OK rounds=38 avg=12us max=13us
+[B1] rijndael       rep=1024     cyc=1355020240   time_ms=  3387.551 result=0 bad=0 verify=GOLD-OK
+E (40255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (40255) task_wdt:  - IDLE (CPU 0)
+E (40255) task_wdt: Tasks currently running:
+E (40255) task_wdt: CPU 0: main
+E (40255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4fc1b216  RA      : 0x400072c0  SP      : 0x4ff46f50  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc0b580  T1      : 0x00540000  T2      : 0x03000000  
+S0/FP   : 0x4ff46f78  S1      : 0x4ff46fd4  A0      : 0x4fee42e9  A1      : 0x4ff46fc4  
+A2      : 0x4ffbb3cc  A3      : 0x4c957f2d  A4      : 0xbf27ed95  A5      : 0x2dd16909  
+A6      : 0x00b80000  A7      : 0x000000b8  S2      : 0x4ff46f70  S3      : 0x4ff46f60  
+S4      : 0x00000047  S5      : 0x4ff46fc4  S6      : 0x4ff46ff4  S7      : 0x4ff46f80  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x1157e2cc  T4      : 0x00003e00  T5      : 0x00006c00  T6      : 0x8d9780e2  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@600ms] rijndael       cyc=1393500745   time_ms=  3483.752 result=0 bad=0 verify=GOLD-OK rounds=6 avg=98us max=269us
+E (45255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (45255) task_wdt:  - IDLE (CPU 0)
+E (45255) task_wdt: Tasks currently running:
+E (45255) task_wdt: CPU 0: main
+E (45255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4000c7f0  RA      : 0x400072d4  SP      : 0x4ff46f30  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x00000128  T1      : 0x84ae6bbb  T2      : 0x959c9215  
+S0/FP   : 0x000000b0  S1      : 0xafb2a431  A0      : 0x4002841c  A1      : 0x4ff46fc4  
+A2      : 0x4aad1065  A3      : 0x5b2c0ac4  A4      : 0x4ff4710c  A5      : 0x400283d0  
+A6      : 0x0003c83c  A7      : 0x2e349d53  S2      : 0x4002861c  S3      : 0x0bce1847  
+S4      : 0x40028564  S5      : 0xa2e6b7ed  S6      : 0x298344f7  S7      : 0x000001ec  
+S8      : 0xc066a235  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x0000c1d1  T4      : 0x00009d53  T5      : 0x2db35c93  T6      : 0x000000f2  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@100ms] rijndael       cyc=1394127793   time_ms=  3485.319 result=0 bad=0 verify=GOLD-OK rounds=33 avg=63us max=65us
+[B2@50ms] rijndael       cyc=1356820249   time_ms=  3392.051 result=0 bad=0 verify=GOLD-OK rounds=64 avg=63us max=64us
+E (50255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (50255) task_wdt:  - IDLE (CPU 0)
+E (50255) task_wdt: Tasks currently running:
+E (50255) task_wdt: CPU 0: main
+E (50255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4000eace  RA      : 0x4000eb98  SP      : 0x4ff47170  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x00000000  T1      : 0x000000b7  T2      : 0x00000000  
+S0/FP   : 0x4ff40da0  S1      : 0x00000001  A0      : 0x4ff40e20  A1      : 0x4ff40ce0  
+A2      : 0x4ff40be0  A3      : 0x4ff40be0  A4      : 0xffffffff  A5      : 0x4ff42000  
+A6      : 0x000000ff  A7      : 0x0000005b  S2      : 0x4ff40640  S3      : 0x4ff40740  
+S4      : 0x4ff409a0  S5      : 0x40029000  S6      : 0x0000000f  S7      : 0x00000002  
+S8      : 0x00000030  S9      : 0x4ff425f6  S10     : 0x4ff4263c  S11     : 0x00000001  
+T3      : 0x00000067  T4      : 0x0000002a  T5      : 0x00000016  T6      : 0x00000075  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B1] picojpeg       rep=1024     cyc=770225590    time_ms=  1925.564 result=0 bad=0 verify=GOLD-OK
+[B2@600ms] picojpeg       cyc=732337866    time_ms=  1830.845 result=0 bad=0 verify=GOLD-OK rounds=4 avg=150us max=394us
+[B2@100ms] picojpeg       cyc=732674174    time_ms=  1831.685 result=0 bad=0 verify=GOLD-OK rounds=19 avg=68us max=70us
+E (55255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (55255) task_wdt:  - IDLE (CPU 0)
+E (55255) task_wdt: Tasks currently running:
+E (55255) task_wdt: CPU 0: main
+E (55255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4000744c  RA      : 0x4000d7aa  SP      : 0x4ff47130  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0xfd01d712  T1      : 0xf820a606  T2      : 0x7b99113b  
+S0/FP   : 0x00000042  S1      : 0x4ff42000  A0      : 0x4ff40544  A1      : 0x400265ca  
+A2      : 0x1fb80006  A3      : 0x4ff40586  A4      : 0x000000d9  A5      : 0x000001f8  
+A6      : 0x0000001c  A7      : 0x95580c60  S2      : 0x4ff42634  S3      : 0x00000003  
+S4      : 0x4ff42000  S5      : 0x4ff42000  S6      : 0x00000001  S7      : 0x00000000  
+S8      : 0x00000030  S9      : 0x4ff425f4  S10     : 0x00000003  S11     : 0x00000001  
+T3      : 0x41673b90  T4      : 0x4f02b3b0  T5      : 0x8e40559c  T6      : 0x5109feb5  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B2@50ms] picojpeg       cyc=771406415    time_ms=  1928.516 result=0 bad=0 verify=GOLD-OK rounds=38 avg=68us max=70us
+E (60255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (60255) task_wdt:  - IDLE (CPU 0)
+E (60255) task_wdt: Tasks currently running:
+E (60255) task_wdt: CPU 0: main
+E (60255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400074ca  RA      : 0x400074f6  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc0b14c  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x40025c28  S1      : 0x40025c28  A0      : 0x4ff2fb78  A1      : 0x4ff2fd04  
+A2      : 0x4ff2fce8  A3      : 0xffffffed  A4      : 0xfffffff8  A5      : 0x4ff2fba0  
+A6      : 0x00000000  A7      : 0x0000000a  S2      : 0x000077dc  S3      : 0x00000005  
+S4      : 0x4ff472ac  S5      : 0x46d47984  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (65255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (65255) task_wdt:  - IDLE (CPU 0)
+E (65255) task_wdt: Tasks currently running:
+E (65255) task_wdt: CPU 0: main
+E (65255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400074ca  RA      : 0x400074f6  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc0b14c  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x40025c28  S1      : 0x40025c28  A0      : 0x4ff2fb78  A1      : 0x4ff2fd04  
+A2      : 0x4ff2fbb4  A3      : 0xffffff9d  A4      : 0xffffffab  A5      : 0x4ff2fbac  
+A6      : 0x00000000  A7      : 0x0000000a  S2      : 0x00011a17  S3      : 0x00000005  
+S4      : 0x4ff472ac  S5      : 0x46d47984  S6      : 0x00000000  S7      : 0x00000000  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+[B1] bubblesort     rep=109000   cyc=5207856760   time_ms= 13019.642 result=0 bad=0 verify=PASS
+E (69705) cache: esp_cache_msync(113): invalid addr or null pointer
+E (69705) cache: esp_cache_msync(113): invalid addr or null pointer
+E (70255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (70255) task_wdt:  - IDLE (CPU 0)
+E (70255) task_wdt: Tasks currently running:
+E (70255) task_wdt: CPU 0: main
+E (70255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400074d6  RA      : 0x400074f6  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x00000200  
+S0/FP   : 0x40025c28  S1      : 0x40025c28  A0      : 0x4ff2fb78  A1      : 0x4ff2fd04  
+A2      : 0x4ff2fbb0  A3      : 0xffffffa4  A4      : 0xffffffaa  A5      : 0x4ff2fb90  
+A6      : 0x00000000  A7      : 0x4fc11284  S2      : 0x0000134f  S3      : 0x00000006  
+S4      : 0x4ff472ac  S5      : 0x7d40e19f  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (70365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (70365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (70975) cache: esp_cache_msync(113): invalid addr or null pointer
+E (70975) cache: esp_cache_msync(113): invalid addr or null pointer
+E (71575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (71575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (72175) cache: esp_cache_msync(113): invalid addr or null pointer
+E (72175) cache: esp_cache_msync(113): invalid addr or null pointer
+E (72775) cache: esp_cache_msync(113): invalid addr or null pointer
+E (72775) cache: esp_cache_msync(113): invalid addr or null pointer
+E (73375) cache: esp_cache_msync(113): invalid addr or null pointer
+E (73375) cache: esp_cache_msync(113): invalid addr or null pointer
+E (73975) cache: esp_cache_msync(113): invalid addr or null pointer
+E (73975) cache: esp_cache_msync(113): invalid addr or null pointer
+E (74575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (74575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (75175) cache: esp_cache_msync(113): invalid addr or null pointer
+E (75175) cache: esp_cache_msync(113): invalid addr or null pointer
+E (75255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (75255) task_wdt:  - IDLE (CPU 0)
+E (75255) task_wdt: Tasks currently running:
+E (75255) task_wdt: CPU 0: main
+E (75255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400074ce  RA      : 0x400074f6  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x00000200  
+S0/FP   : 0x40025c28  S1      : 0x40025c28  A0      : 0x4ff2fb78  A1      : 0x4ff2fd04  
+A2      : 0x4ff2fca8  A3      : 0xffffffcb  A4      : 0xffffffe8  A5      : 0x4ff2fbe8  
+A6      : 0x00000000  A7      : 0x4fc11284  S2      : 0x0000b66d  S3      : 0x00000006  
+S4      : 0x4ff472ac  S5      : 0x7d40e19f  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (75785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (75785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (76415) cache: esp_cache_msync(113): invalid addr or null pointer
+E (76415) cache: esp_cache_msync(113): invalid addr or null pointer
+E (77015) cache: esp_cache_msync(113): invalid addr or null pointer
+E (77015) cache: esp_cache_msync(113): invalid addr or null pointer
+E (77615) cache: esp_cache_msync(113): invalid addr or null pointer
+E (77615) cache: esp_cache_msync(113): invalid addr or null pointer
+E (78225) cache: esp_cache_msync(113): invalid addr or null pointer
+E (78225) cache: esp_cache_msync(113): invalid addr or null pointer
+E (78825) cache: esp_cache_msync(113): invalid addr or null pointer
+E (78825) cache: esp_cache_msync(113): invalid addr or null pointer
+E (79425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (79425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (80025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (80025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (80255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (80255) task_wdt:  - IDLE (CPU 0)
+E (80255) task_wdt: Tasks currently running:
+E (80255) task_wdt: CPU 0: main
+E (80255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400074c2  RA      : 0x400074f6  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x00000200  
+S0/FP   : 0x40025c28  S1      : 0x40025c28  A0      : 0x4ff2fb78  A1      : 0x4ff2fd04  
+A2      : 0x4ff2fd04  A3      : 0xffffffbb  A4      : 0xffffffff  A5      : 0x4ff2fc88  
+A6      : 0x00000000  A7      : 0x4fc11284  S2      : 0x000159a7  S3      : 0x00000006  
+S4      : 0x4ff472ac  S5      : 0x7d40e19f  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (80625) cache: esp_cache_msync(113): invalid addr or null pointer
+E (80625) cache: esp_cache_msync(113): invalid addr or null pointer
+E (81255) cache: esp_cache_msync(113): invalid addr or null pointer
+E (81255) cache: esp_cache_msync(113): invalid addr or null pointer
+E (81855) cache: esp_cache_msync(113): invalid addr or null pointer
+E (81855) cache: esp_cache_msync(113): invalid addr or null pointer
+E (82455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (82455) cache: esp_cache_msync(113): invalid addr or null pointer
+[B2@600ms] bubblesort     cyc=5232006561   time_ms= 13080.016 result=0 bad=0 verify=PASS rounds=22 avg=748us max=749us
+E (82785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (82785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (82905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (82905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83265) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83265) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83385) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83385) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83505) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83505) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83625) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83625) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83745) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83745) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83865) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83865) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83985) cache: esp_cache_msync(113): invalid addr or null pointer
+E (83985) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84105) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84105) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84225) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84225) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84345) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84345) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84465) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84465) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84585) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84585) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84705) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84705) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84825) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84825) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84945) cache: esp_cache_msync(113): invalid addr or null pointer
+E (84945) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85075) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85195) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85195) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (85255) task_wdt:  - IDLE (CPU 0)
+E (85255) task_wdt: Tasks currently running:
+E (85255) task_wdt: CPU 0: main
+E (85255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400074d6  RA      : 0x400074f6  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x00000200  
+S0/FP   : 0x40025c28  S1      : 0x40025c28  A0      : 0x4ff2fb78  A1      : 0x4ff2fd04  
+A2      : 0x4ff2fd04  A3      : 0xffffffbd  A4      : 0xffffffff  A5      : 0x4ff2fc80  
+A6      : 0x00000000  A7      : 0x4fc11284  S2      : 0x00005311  S3      : 0x00000007  
+S4      : 0x4ff472ac  S5      : 0xb51e05d3  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (85375) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85375) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85495) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85495) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85615) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85615) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85735) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85735) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85855) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85855) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85915) cache: esp_cache_msync(113): invalid addr or null pointer
+E (85915) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86035) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86035) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86155) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86155) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86275) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86275) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86395) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86395) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86765) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86885) cache: esp_cache_msync(113): invalid addr or null pointer
+E (86885) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87475) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87595) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87595) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (87965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88325) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88325) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88445) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88445) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88565) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88565) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88685) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88685) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88805) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88805) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88925) cache: esp_cache_msync(113): invalid addr or null pointer
+E (88925) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89045) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89045) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89165) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89165) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89285) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89285) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89405) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89405) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89525) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89525) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89645) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89645) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89765) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89765) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89885) cache: esp_cache_msync(113): invalid addr or null pointer
+E (89885) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (90255) task_wdt:  - IDLE (CPU 0)
+E (90255) task_wdt: Tasks currently running:
+E (90255) task_wdt: CPU 0: main
+E (90255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400074d0  RA      : 0x400074f6  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x00000200  
+S0/FP   : 0x40025c28  S1      : 0x40025c28  A0      : 0x4ff2fb78  A1      : 0x4ff2fd04  
+A2      : 0x4ff2fd04  A3      : 0xfffffffe  A4      : 0xffffffff  A5      : 0x4ff2fb78  
+A6      : 0x00000000  A7      : 0x4fc11284  S2      : 0x0000f634  S3      : 0x00000007  
+S4      : 0x4ff472ac  S5      : 0xb51e05d3  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (90375) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90375) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90495) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90495) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90615) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90615) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90735) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90735) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90855) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90855) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90975) cache: esp_cache_msync(113): invalid addr or null pointer
+E (90975) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91095) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91105) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91215) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91215) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91345) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91345) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91465) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91465) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91585) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91585) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91705) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91705) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91825) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91825) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91945) cache: esp_cache_msync(113): invalid addr or null pointer
+E (91945) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92185) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92185) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92305) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92305) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (92905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93265) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93265) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93385) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93385) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93505) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93505) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93625) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93625) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93745) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93745) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93865) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93865) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93985) cache: esp_cache_msync(113): invalid addr or null pointer
+E (93985) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94105) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94105) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94225) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94225) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94355) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94355) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94475) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94475) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94595) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94595) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94715) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94715) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94835) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94835) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94955) cache: esp_cache_msync(113): invalid addr or null pointer
+E (94955) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95075) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95075) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95195) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95195) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (95255) task_wdt:  - IDLE (CPU 0)
+E (95255) task_wdt: Tasks currently running:
+E (95255) task_wdt: CPU 0: main
+E (95255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400074c4  RA      : 0x400074f6  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x00000200  
+S0/FP   : 0x40025c28  S1      : 0x40025c28  A0      : 0x4ff2fb78  A1      : 0x4ff2fd04  
+A2      : 0x4ff2fce8  A3      : 0xffffffa3  A4      : 0xfffffff8  A5      : 0x4ff2fccc  
+A6      : 0x00000000  A7      : 0x4fc11284  S2      : 0x00019902  S3      : 0x00000007  
+S4      : 0x4ff472ac  S5      : 0xb51e05d3  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (95375) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95375) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95495) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95495) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95615) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95615) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95735) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95735) cache: esp_cache_msync(113): invalid addr or null pointer
+[B2@100ms] bubblesort     cyc=5239663646   time_ms= 13099.159 result=0 bad=0 verify=PASS rounds=108 avg=748us max=749us
+E (95885) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95885) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95945) cache: esp_cache_msync(113): invalid addr or null pointer
+E (95945) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96185) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96185) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96305) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96305) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96945) cache: esp_cache_msync(113): invalid addr or null pointer
+E (96945) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97185) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97185) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97305) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97305) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (97965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98265) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98265) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98335) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98335) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98395) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98395) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98935) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98935) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98995) cache: esp_cache_msync(113): invalid addr or null pointer
+E (98995) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99055) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99055) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99115) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99115) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99175) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99175) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99235) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99235) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99295) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99295) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99355) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99355) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99415) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99415) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99475) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99475) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99535) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99535) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99595) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99595) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (99965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (100255) task_wdt:  - IDLE (CPU 0)
+E (100255) task_wdt: Tasks currently running:
+E (100255) task_wdt: CPU 0: main
+E (100255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400074c4  RA      : 0x400074f6  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x00000200  
+S0/FP   : 0x40025c28  S1      : 0x40025c28  A0      : 0x4ff2fb78  A1      : 0x4ff2fd04  
+A2      : 0x4ff2fcc0  A3      : 0xffffffd7  A4      : 0xffffffee  A5      : 0x4ff2fbd4  
+A6      : 0x00000000  A7      : 0x4fc11284  S2      : 0x00009199  S3      : 0x00000008  
+S4      : 0x4ff472ac  S5      : 0xed701ba5  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (100365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (100965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101265) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101275) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101335) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101335) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101395) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101395) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101935) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101935) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101995) cache: esp_cache_msync(113): invalid addr or null pointer
+E (101995) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102055) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102055) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102115) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102115) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102175) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102175) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102235) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102235) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102295) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102295) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102355) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102355) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (102965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103265) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103265) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103325) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103325) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103385) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103385) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103935) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103935) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103995) cache: esp_cache_msync(113): invalid addr or null pointer
+E (103995) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104055) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104055) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104115) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104115) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104175) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104175) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104235) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104235) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104295) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104295) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104355) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104355) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104415) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104415) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104475) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104475) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (104965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105025) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105085) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105145) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105205) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (105255) task_wdt:  - IDLE (CPU 0)
+E (105255) task_wdt: Tasks currently running:
+E (105255) task_wdt: CPU 0: main
+E (105255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x400074d6  RA      : 0x400074f6  SP      : 0x4ff47200  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc114ec  T1      : 0xfffffff0  T2      : 0x00000200  
+S0/FP   : 0x40025c28  S1      : 0x40025c28  A0      : 0x4ff2fb78  A1      : 0x4ff2fd04  
+A2      : 0x4ff2fc90  A3      : 0xffffffad  A4      : 0xffffffe2  A5      : 0x4ff2fc4c  
+A6      : 0x00000000  A7      : 0x4fc11284  S2      : 0x00013385  S3      : 0x00000008  
+S4      : 0x4ff472ac  S5      : 0xed701ba5  S6      : 0x00000000  S7      : 0x00000001  
+S8      : 0x4ff472b0  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (105365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105905) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (105965) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106035) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106035) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106095) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106095) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106155) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106155) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106215) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106215) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106275) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106275) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106335) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106335) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106395) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106395) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106935) cache: esp_cache_msync(113): invalid addr or null pointer
+E (106935) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107185) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107185) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107305) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107305) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107395) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107395) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107455) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107515) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107575) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107635) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107695) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107755) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107815) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107875) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107945) cache: esp_cache_msync(113): invalid addr or null pointer
+E (107945) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108005) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108065) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108125) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108185) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108185) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108245) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108305) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108305) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108365) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108425) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108485) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108545) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108605) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108665) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108725) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108785) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108845) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108915) cache: esp_cache_msync(113): invalid addr or null pointer
+E (108915) cache: esp_cache_msync(113): invalid addr or null pointer
+[B2@50ms] bubblesort     cyc=5232667791   time_ms= 13081.669 result=0 bad=0 verify=PASS rounds=214 avg=866us max=922us
+E (110255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (110255) task_wdt:  - IDLE (CPU 0)
+E (110255) task_wdt: Tasks currently running:
+E (110255) task_wdt: CPU 0: main
+E (110255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4ff207da  RA      : 0x4ff207ca  SP      : 0x4ff47150  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc0b14c  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x0000000e  S1      : 0x00000010  A0      : 0x4ff4715c  A1      : 0x4ff47158  
+A2      : 0x4ff47154  A3      : 0x0000000f  A4      : 0x00000010  A5      : 0x00001800  
+A6      : 0x00000200  A7      : 0x0000000a  S2      : 0x4ff2d03c  S3      : 0x4ff42000  
+S4      : 0x00000004  S5      : 0x0000270f  S6      : 0x4ff42000  S7      : 0x4ff42000  
+S8      : 0x0000000a  S9      : 0x4ff42000  S10     : 0x4ff2feac  S11     : 0x00000002  
+T3      : 0x00000004  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (115255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (115255) task_wdt:  - IDLE (CPU 0)
+E (115255) task_wdt: Tasks currently running:
+E (115255) task_wdt: CPU 0: main
+E (115255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4ff2523e  RA      : 0x40007622  SP      : 0x4ff47180  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc0b14c  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x00000023  S1      : 0x0000000a  A0      : 0x00000000  A1      : 0x00000002  
+A2      : 0x4ffbaff8  A3      : 0x4ffbb01c  A4      : 0x00000000  A5      : 0x0000001f  
+A6      : 0x00000200  A7      : 0x0000000a  S2      : 0x4ff2d0fc  S3      : 0x4ff42000  
+S4      : 0x00000008  S5      : 0x0000270f  S6      : 0x4ff42000  S7      : 0x4ff42000  
+S8      : 0x0000000a  S9      : 0x4ff42000  S10     : 0x4ff2feec  S11     : 0x00000001  
+T3      : 0x00000000  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (120255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (120255) task_wdt:  - IDLE (CPU 0)
+E (120255) task_wdt: Tasks currently running:
+E (120255) task_wdt: CPU 0: main
+E (120255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4ff2523c  RA      : 0x40007622  SP      : 0x4ff47180  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc0b14c  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x00000093  S1      : 0x0000000a  A0      : 0x00000000  A1      : 0x00002000  
+A2      : 0x4ffbaff8  A3      : 0x4ffbaffc  A4      : 0x00000000  A5      : 0x0000001f  
+A6      : 0x00000002  A7      : 0x0000000a  S2      : 0x4ff2d05c  S3      : 0x4ff42000  
+S4      : 0x00000004  S5      : 0x0000270f  S6      : 0x4ff42000  S7      : 0x4ff42000  
+S8      : 0x0000000a  S9      : 0x4ff42000  S10     : 0x4ff2feec  S11     : 0x00000002  
+T3      : 0x00000009  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (125255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (125255) task_wdt:  - IDLE (CPU 0)
+E (125255) task_wdt: Tasks currently running:
+E (125255) task_wdt: CPU 0: main
+E (125255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4ff2523c  RA      : 0x4ff292a0  SP      : 0x4ff47120  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc0b14c  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x4ffbafc0  S1      : 0x4ffbb3e8  A0      : 0x00000000  A1      : 0x00000200  
+A2      : 0x00000003  A3      : 0x00000010  A4      : 0x00000000  A5      : 0x0000001f  
+A6      : 0x00000200  A7      : 0x0000000a  S2      : 0x00000003  S3      : 0x00000004  
+S4      : 0x00000000  S5      : 0x00000000  S6      : 0x4ff30000  S7      : 0x4ff42000  
+S8      : 0x00000008  S9      : 0x4ff42000  S10     : 0x00000000  S11     : 0x00000000  
+T3      : 0x00000004  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
+E (130255) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (130255) task_wdt:  - IDLE (CPU 0)
+E (130255) task_wdt: Tasks currently running:
+E (130255) task_wdt: CPU 0: main
+E (130255) task_wdt: Print CPU 0 (current core) registers
+Core  0 register dump:
+MEPC    : 0x4ff2523c  RA      : 0x40007622  SP      : 0x4ff47180  GP      : 0x4ff2d500  
+TP      : 0x4ff47350  T0      : 0x4fc0b14c  T1      : 0x0000000f  T2      : 0x00000200  
+S0/FP   : 0x0000003c  S1      : 0x0000000a  A0      : 0x00000000  A1      : 0x00000002  
+A2      : 0x4ffbaff8  A3      : 0x4ffbb01c  A4      : 0x00000000  A5      : 0x0000001f  
+A6      : 0x00000200  A7      : 0x0000000a  S2      : 0x4ff2d084  S3      : 0x4ff42000  
+S4      : 0x00000005  S5      : 0x0000270f  S6      : 0x4ff42000  S7      : 0x4ff42000  
+S8      : 0x0000000a  S9      : 0x4ff42000  S10     : 0x4ff2feec  S11     : 0x00000001  
+T3      : 0x00000004  T4      : 0x00000000  T5      : 0x00000000  T6      : 0x00000000  
+MSTATUS : 0x00001889  MTVEC   : 0x4ff20003  MCAUSE  : 0xdeadc0de  MTVAL   : 0xdeadc0de  
+MHARTID : 0x00000000  
+Please enable CONFIG_ESP_SYSTEM_USE_FRAME_POINTER option to have a full backtrace.
